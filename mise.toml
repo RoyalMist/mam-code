@@ -1,0 +1,52 @@
+[tools]
+elixir = "1.20.5-otp-29"
+erlang = "29.1.2"
+
+[env]
+PORT = "4000"
+
+[vars]
+image = 'mam-code:latest'
+
+[tasks."deps:upgrade"]
+description = "Upgrade dependencies"
+run = "mix igniter.upgrade --all"
+
+[tasks."dev:build"]
+description = "Fetch and compile project"
+run = "mix deps.get && mix compile"
+
+[tasks."dev:gettext"]
+description = "Update PO files"
+run = "mix gettext.extract --merge"
+
+[tasks."dev:rebuild"]
+description = "Reset and recompile project"
+run = "rm -rf erl_crash.dump deps _build && mix setup && mix test"
+
+[tasks."dev:release"]
+description = "Build a release"
+run = "MIX_ENV=prod mix do assets.setup + compile + assets.deploy + release --overwrite"
+
+[tasks."docker:build"]
+description = "Build Docker image (Usage: mise run docker:build [image])"
+usage = '''
+arg "image" "docker image name" default="{{vars.image}}"
+'''
+run = 'docker build -t ${usage_image?} .'
+
+[tasks."init:trail"]
+description = "Initialize trail"
+run = "trail init --agents claude"
+
+[tasks.vulns]
+description = "Scan Docker image for vulnerabilities (Usage: mise run vulns:image [image-name])"
+usage = '''
+arg "image" "docker image name" default="{{vars.image}}"
+'''
+run = '''
+  grype ${usage_image?} \
+  --output table \
+  --fail-on high \
+  --only-fixed
+'''

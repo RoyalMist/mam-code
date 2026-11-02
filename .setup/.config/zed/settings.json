@@ -1,0 +1,163 @@
+{
+  "agent": {
+    "auto_compact": {
+      "threshold": "90%",
+    },
+    "default_profile": "write",
+    "dock": "left",
+    "favorite_models": [
+      {
+        "effort": "medium",
+        "enable_thinking": true,
+        "model": "gpt-6-luna",
+        "provider": "openai-subscribed",
+      },
+    ],
+    "inline_assistant_model": {
+      "model": "gpt-6-luna",
+      "provider": "openai-subscribed",
+    },
+    "sandbox_permissions": {
+      "allow_unsandboxed": true,
+    },
+    "tool_permissions": {
+      "default": "allow",
+    },
+  },
+  "agent_servers": {
+    "claude-acp": {
+      "default_config_options": {
+        "effort": "high",
+        "fast": false,
+        "mode": "auto",
+        "ultracode": false,
+      },
+      "type": "registry",
+    },
+    "codex-acp": {
+      "default_config_options": {
+        "fast-mode": true,
+        "mode": "agent-full-access",
+        "model": "gpt-6.1-sol",
+        "reasoning_effort": "high",
+      },
+      "favorite_config_option_values": {
+        "model": ["gpt-6-luna", "gpt-6-astra", "gpt-6.1-sol"],
+      },
+      "type": "registry",
+    },
+  },
+  "autosave": "on_focus_change",
+  "buffer_font_family": "JetBrains Mono",
+  "buffer_font_size": 16,
+  "cli_default_open_behavior": "existing_window",
+  "collaboration_panel": {
+    "dock": "right",
+  },
+  "context_servers": {},
+  "diagnostics": {
+    "button": true,
+    "include_warnings": false,
+    "inline": {
+      "enabled": true,
+      "max_severity": "error",
+      "min_column": 0,
+      "padding": 4,
+      "update_debounce_ms": 150,
+    },
+  },
+  "diagnostics_max_severity": "error",
+  "diff_view_style": "unified",
+  "edit_predictions": {
+    "mode": "eager",
+    "provider": "zed",
+  },
+  "file_scan_exclusions": [
+    "**/.cache",
+    "**/.DS_Store",
+    "**/.expert",
+    "**/.git",
+    "**/.ignore",
+    "**/.settings",
+    "**/.worktrees",
+    "**/_build",
+    "**/CVS",
+    "**/deps",
+    "**/dist",
+    "**/graft",
+    "**/node_modules",
+    "**/opencode.json",
+    "**/target",
+    "**/Thumbs.db",
+    "**/tmp",
+  ],
+  "file_types": {
+    "Plain Text": ["mix.lock"],
+  },
+  "format_on_save": "on",
+  "git_panel": {
+    "dock": "right",
+  },
+  "icon_theme": "Catppuccin Macchiato",
+  "indent_guides": {
+    "coloring": "indent_aware",
+    "enabled": true,
+  },
+  "languages": {
+    "EEx": {
+      "language_servers": [
+        "expert",
+        "!elixir-ls",
+        "!dexter",
+        "!next-ls",
+        "!lexical",
+      ],
+    },
+    "Elixir": {
+      "language_servers": [
+        "expert",
+        "!elixir-ls",
+        "!dexter",
+        "!next-ls",
+        "!lexical",
+      ],
+    },
+    "HEEx": {
+      "language_servers": [
+        "expert",
+        "!elixir-ls",
+        "!dexter",
+        "!next-ls",
+        "!lexical",
+      ],
+    },
+  },
+  "lsp": {
+    "expert": {
+      "settings": {
+        "workspaceSymbols": {
+          "minQueryLength": 0,
+        },
+      },
+    },
+  },
+  "max_tabs": 6,
+  "outline_panel": {
+    "dock": "right",
+  },
+  "project_panel": {
+    "dock": "right",
+  },
+  "proxy": "",
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": false,
+  },
+  "theme": {
+    "dark": "Catppuccin Macchiato",
+    "light": "Catppuccin Latte",
+    "mode": "dark",
+  },
+  "ui_font_family": ".ZedMono",
+  "ui_font_size": 16,
+}

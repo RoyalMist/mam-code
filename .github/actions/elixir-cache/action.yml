@@ -1,0 +1,46 @@
+name: Elixir cache
+description: Cache Mix deps, compile and native artifacts, Hex/Mix home, and fetch dependencies.
+inputs:
+  mix-env:
+    description: MIX_ENV value used to segment Mix dependency and build caches.
+    required: true
+  deps-get-args:
+    description: Extra arguments passed to mix deps.get, for example "--only prod".
+    required: false
+    default: ""
+runs:
+  using: composite
+  steps:
+    - name: Cache Mix deps, compile and native artifacts
+      uses: actions/cache@v6
+      with:
+        path: |
+          deps
+          _build/${{ inputs.mix-env }}/lib
+          _build/${{ inputs.mix-env }}/phoenix-colocated
+          priv/native
+        key: ex-cache-v2-${{ runner.os }}-${{ runner.arch }}-${{ inputs.mix-env }}-mise-${{ hashFiles('**/mise.toml') }}-native-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'native/**') }}-mix-${{ hashFiles('**/mix.lock') }}
+        restore-keys: ex-cache-v2-${{ runner.os }}-${{ runner.arch }}-${{ inputs.mix-env }}-mise-${{ hashFiles('**/mise.toml') }}-native-${{ hashFiles('Cargo.toml', 'Cargo.lock', 'native/**') }}-mix-
+    - name: Cache Hex and Mix home
+      uses: actions/cache@v6
+      with:
+        path: |
+          ~/.hex
+          ~/.mix
+        key: hex-mix-home-${{ runner.os }}-${{ hashFiles('**/mise.toml') }}
+    - name: Install Hex and Rebar
+      shell: bash
+      run: |
+        mix local.hex --force --if-missing
+        mix local.rebar --force --if-missing
+    - name: Clean Mix cache on workflow retry
+      if: github.run_attempt > 1
+      shell: bash
+      run: |
+        mix deps.clean --all
+        mix clean
+    - name: Fetch Mix dependencies
+      shell: bash
+      env:
+        DEPS_GET_ARGS: ${{ inputs.deps-get-args }}
+      run: mix deps.get $DEPS_GET_ARGS

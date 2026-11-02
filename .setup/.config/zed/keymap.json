@@ -1,0 +1,20 @@
+[
+  {
+    "context": "Workspace",
+    "bindings": {
+      "shift shift": "file_finder::Toggle",
+    },
+  },
+  {
+    "context": "!ContextEditor > (Editor && mode == full)",
+    "bindings": {
+      "cmd-k": "assistant::InlineAssist",
+    },
+  },
+  {
+    "context": "Editor",
+    "bindings": {
+      "alt-escape": "editor::ShowCompletions",
+    },
+  },
+]
