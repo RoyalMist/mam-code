@@ -371,3 +371,17 @@ Where the server handled it via:
       document = LazyHTML.from_fragment(html)
       matches = LazyHTML.filter(document, "your-complex-selector")
       IO.inspect(matches, label: "Matches")
+
+## Agent skills
+
+### Issue tracker
+
+Issues live on the Tidewave task board "mam" (`~/.claude/tasks/tw--44hdrxjm5rlh6rjhbl5qn5n66neimcba/`), managed via the `tidewave-ide` task tools. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five triage roles, recorded as a `Triage: <role>` line at the top of each task description. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: one `GLOSSARY.md` + `docs/adr/` at the repo root. See `docs/agents/domain.md`.
