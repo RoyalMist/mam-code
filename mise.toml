@@ -8,6 +8,18 @@ PORT = "4000"
 [vars]
 image = 'mam-code:latest'
 
+[tasks."agentic:init"]
+description = "Initialize agentic coding"
+run = '''
+trail init --agents claude && \
+npx skills add https://github.com/oliver-kriska/claude-elixir-phoenix --copy -y -s '*' -a claude-code && \
+npx skills add pbakaus/impeccable --copy -y -s '*' -a claude-code
+'''
+
+[tasks."agentic:update"]
+description = "Update agentic coding"
+run = "npx skills update --y"
+
 [tasks."deps:upgrade"]
 description = "Upgrade dependencies"
 run = "mix igniter.upgrade --all"
@@ -38,10 +50,6 @@ usage = '''
 arg "image" "docker image name" default="{{vars.image}}"
 '''
 run = 'docker build -t ${usage_image?} .'
-
-[tasks."init:trail"]
-description = "Initialize trail"
-run = "trail init --agents claude"
 
 [tasks.vulns]
 description = "Scan Docker image for vulnerabilities (Usage: mise run vulns:image [image-name])"
