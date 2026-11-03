@@ -28,7 +28,7 @@ jobs:
     needs: [tools]
     runs-on: ubuntu-26.04
     env:
-      MIX_ENV: dev
+      MIX_ENV: prod
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5
