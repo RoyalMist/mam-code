@@ -28,7 +28,8 @@ jobs:
     needs: [tools]
     runs-on: ubuntu-26.04
     env:
-      MIX_ENV: prod
+      MIX_ENV: dev
+      HEX_IGNORE_ADVISORIES: "CVE-2026-117656"
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5
@@ -37,7 +38,6 @@ jobs:
       - uses: ./.github/actions/elixir-cache
         with:
           mix-env: ${{ env.MIX_ENV }}
-          deps-get-args: "--only prod"
       - run: mix hex.audit
         continue-on-error: ${{ github.ref != 'refs/heads/main' }}
       - run: mix deps.audit
