@@ -23,6 +23,7 @@ jobs:
       - uses: jdx/mise-action@v5
         with:
           version: "2026.10.25"
+          install_args: "elixir erlang grype"
   lint:
     name: LINT
     needs: [tools]
@@ -35,6 +36,7 @@ jobs:
       - uses: jdx/mise-action@v5
         with:
           version: "2026.10.25"
+          install_args: "elixir erlang grype"
       - uses: ./.github/actions/elixir-cache
         with:
           mix-env: ${{ env.MIX_ENV }}
@@ -69,6 +71,7 @@ jobs:
       - uses: jdx/mise-action@v5
         with:
           version: "2026.10.25"
+          install_args: "elixir erlang grype"
       - uses: ./.github/actions/elixir-cache
         with:
           mix-env: ${{ env.MIX_ENV }}
@@ -84,6 +87,7 @@ jobs:
       - uses: jdx/mise-action@v5
         with:
           version: "2026.10.25"
+          install_args: "elixir erlang grype"
       - uses: ./.github/actions/elixir-cache
         with:
           mix-env: ${{ env.MIX_ENV }}
@@ -105,6 +109,7 @@ jobs:
       - uses: jdx/mise-action@v5
         with:
           version: "2026.10.25"
+          install_args: "elixir erlang grype"
       - uses: ./.github/actions/elixir-cache
         with:
           mix-env: ${{ env.MIX_ENV }}
