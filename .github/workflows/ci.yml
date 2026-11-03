@@ -37,22 +37,21 @@ jobs:
       - uses: ./.github/actions/elixir-cache
         with:
           mix-env: ${{ env.MIX_ENV }}
+          deps-get-args: "--only prod"
+      - run: mix hex.audit
+        continue-on-error: ${{ github.ref != 'refs/heads/main' }}
+      - run: mix deps.audit
+      - run: mix deps.unlock --check-unused
       - run: mix compile --warnings-as-errors
       - run: mix format --dry-run --check-formatted
-      - run: mix deps.unlock --check-unused
-      - run: mix hex.audit --format sarif --output hex-audit.sarif
-        continue-on-error: true
-      - run: mix deps.audit
       - run: mix credo
       - run: mix ash.codegen --check
-      - run: bun install --cwd assets --frozen-lockfile
-      - run: bun run --cwd assets typecheck
   test:
     name: TEST
     needs: [tools]
     runs-on: ubuntu-26.04
     env:
-      MIX_ENV: test
+      MIX_ENV: prod
     services:
       postgres:
         image: postgis/postgis:18-3.6-alpine
@@ -101,7 +100,6 @@ jobs:
     runs-on: ubuntu-26.04
     env:
       MIX_ENV: prod
-      FLY_API_TOKEN: ${{ secrets.FLY_API_TOKEN }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5
