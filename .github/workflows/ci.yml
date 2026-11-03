@@ -48,16 +48,11 @@ jobs:
       - run: bun install --cwd assets --frozen-lockfile
       - run: bun run --cwd assets typecheck
   test:
-    name: TEST (${{ matrix.partition }}/4)
+    name: TEST
     needs: [tools]
     runs-on: ubuntu-26.04
-    strategy:
-      matrix:
-        partition: [1, 2, 3, 4]
     env:
       MIX_ENV: test
-      MIX_TEST_PARTITION: ${{ matrix.partition }}
-      OBSCURA_ALLOW_PRIVATE_NETWORK: "1"
     services:
       postgres:
         image: postgis/postgis:18-3.6-alpine
@@ -78,7 +73,7 @@ jobs:
       - uses: ./.github/actions/elixir-cache
         with:
           mix-env: ${{ env.MIX_ENV }}
-      - run: mix test --partitions 4 --max-failures=1 --color
+      - run: mix test --max-failures=1 --color
   build:
     name: BUILD
     needs: [tools]
