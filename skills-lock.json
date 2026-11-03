@@ -5,498 +5,427 @@
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/rewrite/skills/analyze/SKILL.md",
-      "computedHash": "13f5ce2f5fe02a19f991a42034743c7bd3f53f15062d6edb6d5ba89612cefddf",
-      "installMode": "copy"
+      "computedHash": "13f5ce2f5fe02a19f991a42034743c7bd3f53f15062d6edb6d5ba89612cefddf"
     },
     "architect": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/rewrite/skills/architect/SKILL.md",
-      "computedHash": "c2469eaeba377f1c22091557c2168451f9dd8b2dcfee0df7f6da7348ffdc2690",
-      "installMode": "copy"
+      "computedHash": "c2469eaeba377f1c22091557c2168451f9dd8b2dcfee0df7f6da7348ffdc2690"
     },
     "ash-framework": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/ash-framework/SKILL.md",
-      "computedHash": "aea29b51705704868ca15d9e439479ba5ae8fa2d88091cc094d012eb42a6e2a9",
-      "installMode": "copy"
+      "computedHash": "aea29b51705704868ca15d9e439479ba5ae8fa2d88091cc094d012eb42a6e2a9"
     },
     "assigns": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/lv/skills/assigns/SKILL.md",
-      "computedHash": "c0dcbe1fdeef47e11d5233743f19e41342e19ac44a9717a464fd2bd7d89f1a00",
-      "installMode": "copy"
+      "computedHash": "c0dcbe1fdeef47e11d5233743f19e41342e19ac44a9717a464fd2bd7d89f1a00"
     },
     "assigns-audit": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/assigns-audit/SKILL.md",
-      "computedHash": "08eaddb6277d3fa8444ce4e53c39a9bc65e0b40c5e37201a71783413dc61813c",
-      "installMode": "copy"
+      "computedHash": "08eaddb6277d3fa8444ce4e53c39a9bc65e0b40c5e37201a71783413dc61813c"
     },
     "audit": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/audit/SKILL.md",
-      "computedHash": "adc64b4973e679e186e00de882319924ed8c95133e8dd4f2018b6930ccd040ad",
-      "installMode": "copy"
+      "computedHash": "adc64b4973e679e186e00de882319924ed8c95133e8dd4f2018b6930ccd040ad"
     },
     "boundaries": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/boundaries/SKILL.md",
-      "computedHash": "ddb126bfabd8f3a27ce52fe48faa13c6405f85549ebc3d5c44865d7e05dca096",
-      "installMode": "copy"
+      "computedHash": "ddb126bfabd8f3a27ce52fe48faa13c6405f85549ebc3d5c44865d7e05dca096"
     },
     "brainstorm": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/brainstorm/SKILL.md",
-      "computedHash": "28fcfb37a0e4deb0bbadfc5650b2750a018111adc8004d47427978b2736c7593",
-      "installMode": "copy"
+      "computedHash": "28fcfb37a0e4deb0bbadfc5650b2750a018111adc8004d47427978b2736c7593"
     },
     "brief": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/brief/SKILL.md",
-      "computedHash": "221f5a208f32fb048dca9e67a3501c8acb7edf77c941374ee46e46281f0bd19e",
-      "installMode": "copy"
+      "computedHash": "221f5a208f32fb048dca9e67a3501c8acb7edf77c941374ee46e46281f0bd19e"
     },
     "catchup": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/catchup/skills/catchup/SKILL.md",
-      "computedHash": "22f9239b73057fc466928173e8560adae4eed3a23ff7bf69b5f816dd8923f97a",
-      "installMode": "copy"
+      "computedHash": "22f9239b73057fc466928173e8560adae4eed3a23ff7bf69b5f816dd8923f97a"
     },
     "cc-changelog": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": ".claude/skills/cc-changelog/SKILL.md",
-      "computedHash": "52cd5b89899dc1177fb43a54a4d78b9c586c30d19df2ddec45e716f529ea1d4e",
-      "installMode": "copy"
+      "computedHash": "52cd5b89899dc1177fb43a54a4d78b9c586c30d19df2ddec45e716f529ea1d4e"
     },
     "challenge": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/challenge/SKILL.md",
-      "computedHash": "e044cd0fe708eee97fefac556f451d1f0bec704d9f14028e8c97d67dfea18037",
-      "installMode": "copy"
+      "computedHash": "e044cd0fe708eee97fefac556f451d1f0bec704d9f14028e8c97d67dfea18037"
     },
     "codex-ab": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": ".claude/skills/codex-ab/SKILL.md",
-      "computedHash": "e7945bcb32c3125846ecae4ac070e1665e1d13a7e505218729d38bcfb2b5f344",
-      "installMode": "copy"
+      "computedHash": "e7945bcb32c3125846ecae4ac070e1665e1d13a7e505218729d38bcfb2b5f344"
     },
     "codex-loop": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/codex-loop/SKILL.md",
-      "computedHash": "d0689b390f721161600eaea452d47980b7e82ff3d49b78731e15b1ae4539b6b0",
-      "installMode": "copy"
+      "computedHash": "d0689b390f721161600eaea452d47980b7e82ff3d49b78731e15b1ae4539b6b0"
     },
     "compound": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/compound/SKILL.md",
-      "computedHash": "69b516a989907bd8abcde193f3bee4a31a024de9db9f425b20d471b8526a25f0",
-      "installMode": "copy"
+      "computedHash": "69b516a989907bd8abcde193f3bee4a31a024de9db9f425b20d471b8526a25f0"
     },
     "compound-docs": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/compound-docs/SKILL.md",
-      "computedHash": "30aa54177075ed681bf844e1e6e4955613e4b1f42ab1e52a7c49872b49b6a4a2",
-      "installMode": "copy"
+      "computedHash": "30aa54177075ed681bf844e1e6e4955613e4b1f42ab1e52a7c49872b49b6a4a2"
     },
     "constraint-debug": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/ecto/skills/constraint-debug/SKILL.md",
-      "computedHash": "2b373df90347181a7584282fb25eef9d0f3ae621c8e1f5035e83b1b7530930b7",
-      "installMode": "copy"
+      "computedHash": "2b373df90347181a7584282fb25eef9d0f3ae621c8e1f5035e83b1b7530930b7"
     },
     "deploy": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/deploy/SKILL.md",
-      "computedHash": "6b8d9981c6d41475b6fb2a692bc97de930924e435b2dcb42ed8b52e6e4c6e969",
-      "installMode": "copy"
+      "computedHash": "6b8d9981c6d41475b6fb2a692bc97de930924e435b2dcb42ed8b52e6e4c6e969"
     },
     "deps-audit": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/deps-audit/SKILL.md",
-      "computedHash": "fe42617b55e6a87c470aaf8785ad64022a0e7e25aeb55ea80251ee3c306b81f5",
-      "installMode": "copy"
+      "computedHash": "fe42617b55e6a87c470aaf8785ad64022a0e7e25aeb55ea80251ee3c306b81f5"
     },
     "deps-update": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/deps-update/SKILL.md",
-      "computedHash": "acbc7b4954721a6bad3334c8c0e62024275d2a4ba589ecf85c27ff6a85ae0891",
-      "installMode": "copy"
+      "computedHash": "acbc7b4954721a6bad3334c8c0e62024275d2a4ba589ecf85c27ff6a85ae0891"
     },
     "deps-vet": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/deps-vet/SKILL.md",
-      "computedHash": "076dc7a4ec194571a06606d6baefc99fd321079cee7ed0b12c420b148a50985c",
-      "installMode": "copy"
+      "computedHash": "076dc7a4ec194571a06606d6baefc99fd321079cee7ed0b12c420b148a50985c"
     },
     "docs-check": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": ".claude/skills/docs-check/SKILL.md",
-      "computedHash": "1f6c94b89024e4e69dd7075594ea123bd9f1d1a5323a18ccbff4446e77e0b5ea",
-      "installMode": "copy"
+      "computedHash": "1f6c94b89024e4e69dd7075594ea123bd9f1d1a5323a18ccbff4446e77e0b5ea"
     },
     "document": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/document/SKILL.md",
-      "computedHash": "5a9e478e45757017a706b07f3b24e39f71fdfc24276bdb143c535c838fcbd1c8",
-      "installMode": "copy"
+      "computedHash": "5a9e478e45757017a706b07f3b24e39f71fdfc24276bdb143c535c838fcbd1c8"
     },
     "ecto-constraint-debug": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/ecto-constraint-debug/SKILL.md",
-      "computedHash": "aa3e0a9bece305352e653131194a990d3cf1df633c85539f97b6c0ce732b88fc",
-      "installMode": "copy"
+      "computedHash": "aa3e0a9bece305352e653131194a990d3cf1df633c85539f97b6c0ce732b88fc"
     },
     "ecto-patterns": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/ecto-patterns/SKILL.md",
-      "computedHash": "071e9c910080d52285c0457b4609d6521fa8f2a0677f7b036509b4310b97cf7d",
-      "installMode": "copy"
+      "computedHash": "071e9c910080d52285c0457b4609d6521fa8f2a0677f7b036509b4310b97cf7d"
     },
     "elixir-idioms": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/elixir-idioms/SKILL.md",
-      "computedHash": "e62ab4e5b7fcf72070e13e12d95523ca2d872d786b4c6a8879e8d17ffbca3194",
-      "installMode": "copy"
+      "computedHash": "e62ab4e5b7fcf72070e13e12d95523ca2d872d786b4c6a8879e8d17ffbca3194"
     },
     "elixir-way": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/rewrite/skills/elixir-way/SKILL.md",
-      "computedHash": "d197b7662e08865e395bb5163ab58c5ce9d771635039cfa092521b1253c64e0d",
-      "installMode": "copy"
+      "computedHash": "d197b7662e08865e395bb5163ab58c5ce9d771635039cfa092521b1253c64e0d"
     },
     "examples": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/examples/SKILL.md",
-      "computedHash": "46bf08e565e893db59d6b938385dc5b62629ad30c9e7856da36cf5a0ff7b95b8",
-      "installMode": "copy"
+      "computedHash": "46bf08e565e893db59d6b938385dc5b62629ad30c9e7856da36cf5a0ff7b95b8"
     },
     "freeze": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/freeze/SKILL.md",
-      "computedHash": "3d827129cc0bb7d6a9f02d015850e417f40c807bf48bd2f1545bd65963870871",
-      "installMode": "copy"
+      "computedHash": "3d827129cc0bb7d6a9f02d015850e417f40c807bf48bd2f1545bd65963870871"
     },
     "full": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/full/SKILL.md",
-      "computedHash": "0a7113d1aad008210b315524a1792aad4c079216a1760264557872defde15b7e",
-      "installMode": "copy"
+      "computedHash": "0a7113d1aad008210b315524a1792aad4c079216a1760264557872defde15b7e"
     },
     "help": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/help/SKILL.md",
-      "computedHash": "ecd3d48fe2df150dd0ad69f281cbc36349b9e12661be7a421d3fc2d2c0625e4d",
-      "installMode": "copy"
+      "computedHash": "ecd3d48fe2df150dd0ad69f281cbc36349b9e12661be7a421d3fc2d2c0625e4d"
     },
     "hexdocs-fetcher": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/hexdocs-fetcher/SKILL.md",
-      "computedHash": "564c89b4c65ca55cbbbcf63c11ebb5a7094127ba09dec5ea381ee3c8fde2d3b8",
-      "installMode": "copy"
+      "computedHash": "564c89b4c65ca55cbbbcf63c11ebb5a7094127ba09dec5ea381ee3c8fde2d3b8"
     },
     "impeccable": {
       "source": "pbakaus/impeccable",
       "sourceType": "github",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "computedHash": "0e56cc00ab154fe34524e218232a21afbd5400a3096a1a3b4b37de75fd6861a5",
-      "installMode": "copy"
+      "computedHash": "0e56cc00ab154fe34524e218232a21afbd5400a3096a1a3b4b37de75fd6861a5"
     },
     "init": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/init/SKILL.md",
-      "computedHash": "eb1b6a7e5ffc6cef28f739bf705f8af952da9afa353f6cbd18859704a24e5523",
-      "installMode": "copy"
+      "computedHash": "eb1b6a7e5ffc6cef28f739bf705f8af952da9afa353f6cbd18859704a24e5523"
     },
     "intent-detection": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/intent-detection/SKILL.md",
-      "computedHash": "910aaedbf5595034809fe406b76e71372ae4fd958430e63a086156f1cfb46a4b",
-      "installMode": "copy"
+      "computedHash": "910aaedbf5595034809fe406b76e71372ae4fd958430e63a086156f1cfb46a4b"
     },
     "intro": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/intro/SKILL.md",
-      "computedHash": "6cc189519f2fd56417679746cdf6b420ae8f857fad9365fb83eb976f9797b2ac",
-      "installMode": "copy"
+      "computedHash": "6cc189519f2fd56417679746cdf6b420ae8f857fad9365fb83eb976f9797b2ac"
     },
     "investigate": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/investigate/SKILL.md",
-      "computedHash": "0823a6852622c0745456dfa5f5a021d943b2d5959dd1e7a4d97fafc359357b8b",
-      "installMode": "copy"
+      "computedHash": "0823a6852622c0745456dfa5f5a021d943b2d5959dd1e7a4d97fafc359357b8b"
     },
     "ketchup": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/catchup/skills/ketchup/SKILL.md",
-      "computedHash": "1516748d536c8a3f928bdc8efa3d925d4f45dd05438dffee08766b27300ac43c",
-      "installMode": "copy"
+      "computedHash": "1516748d536c8a3f928bdc8efa3d925d4f45dd05438dffee08766b27300ac43c"
     },
     "learn-from-fix": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/learn-from-fix/SKILL.md",
-      "computedHash": "1e7d0363401f0e6759d2baf1d9111b9b50c8adfc67d8824da9bbb9e33dee46f2",
-      "installMode": "copy"
+      "computedHash": "1e7d0363401f0e6759d2baf1d9111b9b50c8adfc67d8824da9bbb9e33dee46f2"
     },
     "liveview-patterns": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/liveview-patterns/SKILL.md",
-      "computedHash": "86fdf1df092c1e71c2a2e2b6878e4449eadb659d35fcd85914a4627ec7ee3faf",
-      "installMode": "copy"
+      "computedHash": "86fdf1df092c1e71c2a2e2b6878e4449eadb659d35fcd85914a4627ec7ee3faf"
     },
     "mix-compression": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/mix-compression/SKILL.md",
-      "computedHash": "6bf7ea39194964f9905f9cc4f301cb9b4a70ae83eae104121f2fdf5e399c8e9f",
-      "installMode": "copy"
+      "computedHash": "6bf7ea39194964f9905f9cc4f301cb9b4a70ae83eae104121f2fdf5e399c8e9f"
     },
     "n1-check": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/n1-check/SKILL.md",
-      "computedHash": "f7256626619559a6dd32878667f0698cef7b015440b258f7b00cdd85393e87fb",
-      "installMode": "copy"
+      "computedHash": "f7256626619559a6dd32878667f0698cef7b015440b258f7b00cdd85393e87fb"
     },
     "narrow-bare-rescue": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/narrow-bare-rescue/SKILL.md",
-      "computedHash": "ba9a32350c1879dae5cba04d2c18c5ad966c9733c684ff1c6ea0b8a8a908ed46",
-      "installMode": "copy"
+      "computedHash": "ba9a32350c1879dae5cba04d2c18c5ad966c9733c684ff1c6ea0b8a8a908ed46"
     },
     "oban": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/oban/SKILL.md",
-      "computedHash": "34cd4820e7ac2b13fb1b5c00b9ae643435c2ffb749443f48bdef7d9c94f1eea9",
-      "installMode": "copy"
+      "computedHash": "34cd4820e7ac2b13fb1b5c00b9ae643435c2ffb749443f48bdef7d9c94f1eea9"
     },
     "perf": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/perf/SKILL.md",
-      "computedHash": "0cc6dc2ea119bc06c944308d08eac2bd0659d2cbb4aeebdb6cc78830e882af35",
-      "installMode": "copy"
+      "computedHash": "0cc6dc2ea119bc06c944308d08eac2bd0659d2cbb4aeebdb6cc78830e882af35"
     },
     "permissions": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/permissions/SKILL.md",
-      "computedHash": "6972cd29404ec08602780abb06738b9acb6419d953fc4093436e2c6808ca737d",
-      "installMode": "copy"
+      "computedHash": "6972cd29404ec08602780abb06738b9acb6419d953fc4093436e2c6808ca737d"
     },
     "phoenix-contexts": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/phoenix-contexts/SKILL.md",
-      "computedHash": "3683465f5b0dbf5df0ed7e05793b2dd49dbe66a3dea2590e186ee305fc7b8c8e",
-      "installMode": "copy"
+      "computedHash": "3683465f5b0dbf5df0ed7e05793b2dd49dbe66a3dea2590e186ee305fc7b8c8e"
     },
     "plan": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/plan/SKILL.md",
-      "computedHash": "892e03a54f873ac6293e92b7ba4cfe2148eea361d6c2178849e56a63656dc2f0",
-      "installMode": "copy"
+      "computedHash": "892e03a54f873ac6293e92b7ba4cfe2148eea361d6c2178849e56a63656dc2f0"
     },
     "plugin-dev-workflow": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": ".claude/skills/plugin-dev-workflow/SKILL.md",
-      "computedHash": "a5790574b43e5e267b7868f866a1df9ebb5883c5f09bd8d5805cdb35b4ccf2ab",
-      "installMode": "copy"
+      "computedHash": "a5790574b43e5e267b7868f866a1df9ebb5883c5f09bd8d5805cdb35b4ccf2ab"
     },
     "pr-review": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/pr-review/SKILL.md",
-      "computedHash": "3436e57b235a17f65724551830b4df3adb30c3eac6dbf049970a324cf84b8a4c",
-      "installMode": "copy"
+      "computedHash": "3436e57b235a17f65724551830b4df3adb30c3eac6dbf049970a324cf84b8a4c"
     },
     "promote": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": ".claude/skills/promote/SKILL.md",
-      "computedHash": "b73a0b7ce4818fc52cb4729c5d6673b5a63a3b9dfd29620788a55d7cd72ea452",
-      "installMode": "copy"
+      "computedHash": "b73a0b7ce4818fc52cb4729c5d6673b5a63a3b9dfd29620788a55d7cd72ea452"
     },
     "quick": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/quick/SKILL.md",
-      "computedHash": "6c31260e98186dc9172ba954f46da53955d2be7fe0a43962a71075a24feb6d87",
-      "installMode": "copy"
+      "computedHash": "6c31260e98186dc9172ba954f46da53955d2be7fe0a43962a71075a24feb6d87"
     },
     "recall": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/recall/SKILL.md",
-      "computedHash": "5213bef925a9455c1a5a5852761a7260c047d9f1ca22f9a729c1186a201c63ef",
-      "installMode": "copy"
+      "computedHash": "5213bef925a9455c1a5a5852761a7260c047d9f1ca22f9a729c1186a201c63ef"
     },
     "release": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": ".claude/skills/release/SKILL.md",
-      "computedHash": "ef2656885e394b731d5b8bd79368305611855a6e74db10ed478c7d9d26808eec",
-      "installMode": "copy"
+      "computedHash": "ef2656885e394b731d5b8bd79368305611855a6e74db10ed478c7d9d26808eec"
     },
     "research": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/research/SKILL.md",
-      "computedHash": "22fd0a3e6e0841f38c0160b0e0e457249492e031fea383255bb5bd455588aea0",
-      "installMode": "copy"
+      "computedHash": "22fd0a3e6e0841f38c0160b0e0e457249492e031fea383255bb5bd455588aea0"
     },
     "review": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/review/SKILL.md",
-      "computedHash": "416c97310795aee217d5646c3064a673315f1e4818299c6d84fd98f8bb93f70a",
-      "installMode": "copy"
+      "computedHash": "416c97310795aee217d5646c3064a673315f1e4818299c6d84fd98f8bb93f70a"
     },
     "roadmap": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/rewrite/skills/roadmap/SKILL.md",
-      "computedHash": "ff1ae6e13c5b87182a2ce7b9b2c94fd8f27cbefdc24fc0e5ff3e943e9215047e",
-      "installMode": "copy"
+      "computedHash": "ff1ae6e13c5b87182a2ce7b9b2c94fd8f27cbefdc24fc0e5ff3e943e9215047e"
     },
     "security": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/security/SKILL.md",
-      "computedHash": "2f22f2834cf0e7111332388a6bdfcab8f01d28bad1666c95403e7179d5871ad7",
-      "installMode": "copy"
+      "computedHash": "2f22f2834cf0e7111332388a6bdfcab8f01d28bad1666c95403e7179d5871ad7"
     },
     "session-deep-dive": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": ".claude/skills/session-deep-dive/SKILL.md",
-      "computedHash": "ca4b6da88c0044b2c3885191b16e45883cb8b03264027d15ef9e8cc3afa927bc",
-      "installMode": "copy"
+      "computedHash": "ca4b6da88c0044b2c3885191b16e45883cb8b03264027d15ef9e8cc3afa927bc"
     },
     "session-scan": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": ".claude/skills/session-scan/SKILL.md",
-      "computedHash": "6f7b36150f1d60f651e738e376b1c06b9b14341a7557019954a4f7f29012d1e6",
-      "installMode": "copy"
+      "computedHash": "6f7b36150f1d60f651e738e376b1c06b9b14341a7557019954a4f7f29012d1e6"
     },
     "session-trends": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": ".claude/skills/session-trends/SKILL.md",
-      "computedHash": "65121c7a8131442de383fa1f4294e15a0b3f76729459d863564080da6c393157",
-      "installMode": "copy"
+      "computedHash": "65121c7a8131442de383fa1f4294e15a0b3f76729459d863564080da6c393157"
     },
     "skill-monitor": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": ".claude/skills/skill-monitor/SKILL.md",
-      "computedHash": "36ea99f7d518dd6db231c4fbf484d6a895ad62c5caccdfb7a021b04ac09b48a5",
-      "installMode": "copy"
+      "computedHash": "36ea99f7d518dd6db231c4fbf484d6a895ad62c5caccdfb7a021b04ac09b48a5"
     },
     "start": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/rewrite/skills/start/SKILL.md",
-      "computedHash": "ffc4ded5191f25d42bad141b2d08a6ccbc1c7d125ed31d6f07a66c278b7ade2d",
-      "installMode": "copy"
+      "computedHash": "ffc4ded5191f25d42bad141b2d08a6ccbc1c7d125ed31d6f07a66c278b7ade2d"
     },
     "techdebt": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/techdebt/SKILL.md",
-      "computedHash": "a7e6e29b9ce785361e739b2904ad8620e6168849e95c25869722d04135856965",
-      "installMode": "copy"
+      "computedHash": "a7e6e29b9ce785361e739b2904ad8620e6168849e95c25869722d04135856965"
     },
     "testing": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/testing/SKILL.md",
-      "computedHash": "48a9cb3964f1d1aab202737bacf5c6b19defbca2370f1198738978a9a7cd9a31",
-      "installMode": "copy"
+      "computedHash": "48a9cb3964f1d1aab202737bacf5c6b19defbca2370f1198738978a9a7cd9a31"
     },
     "tidewave-integration": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/tidewave-integration/SKILL.md",
-      "computedHash": "62f78331e35949a5917e94bea1352512d56be3fa40390f5c3237027b94286bfe",
-      "installMode": "copy"
+      "computedHash": "62f78331e35949a5917e94bea1352512d56be3fa40390f5c3237027b94286bfe"
     },
     "trace": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/trace/SKILL.md",
-      "computedHash": "8180e8267f9ef96d23004feb5be56b24c9184a242a8a5913568cfe3e1f56d383",
-      "installMode": "copy"
+      "computedHash": "8180e8267f9ef96d23004feb5be56b24c9184a242a8a5913568cfe3e1f56d383"
     },
     "triage": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/triage/SKILL.md",
-      "computedHash": "172c5cdaeadc998e1d8f0b5fd6888700d05881ffb75486b9ce34e85e15645b55",
-      "installMode": "copy"
+      "computedHash": "172c5cdaeadc998e1d8f0b5fd6888700d05881ffb75486b9ce34e85e15645b55"
     },
     "verify": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/verify/SKILL.md",
-      "computedHash": "b5af43096cbb39a3bb96b0576fc8902e10e6c9ae49a61fd1dd057a540b6ad770",
-      "installMode": "copy"
+      "computedHash": "b5af43096cbb39a3bb96b0576fc8902e10e6c9ae49a61fd1dd057a540b6ad770"
     },
     "watch-pr": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/watch-pr/SKILL.md",
-      "computedHash": "07d234657de55b5c98b0b86de22af2cd55a5f5de659cf68fc42c55711777eeef",
-      "installMode": "copy"
+      "computedHash": "07d234657de55b5c98b0b86de22af2cd55a5f5de659cf68fc42c55711777eeef"
     },
     "work": {
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github",
       "skillPath": "plugins/elixir-phoenix/skills/work/SKILL.md",
-      "computedHash": "d0b50c287b893618f96fe3e9ae00703f68c31b254f8e084729500e431531ee22",
-      "installMode": "copy"
+      "computedHash": "d0b50c287b893618f96fe3e9ae00703f68c31b254f8e084729500e431531ee22"
     }
   }
 }

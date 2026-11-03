@@ -13,8 +13,8 @@ image = 'mam-code:latest'
 description = "Initialize agentic coding"
 run = '''
 trail init --agents claude && \
-npx skills add https://github.com/oliver-kriska/claude-elixir-phoenix --copy -y -s '*' -a claude-code && \
-npx skills add pbakaus/impeccable --copy -y -s '*' -a claude-code
+npx skills add https://github.com/oliver-kriska/claude-elixir-phoenix -y -s '*' -a claude-code && \
+npx skills add pbakaus/impeccable -y -s '*' -a claude-code
 '''
 
 [tasks."agentic:update"]
