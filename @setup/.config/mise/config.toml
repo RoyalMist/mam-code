@@ -1,5 +1,4 @@
 [tools]
-elixir = "latest"
-erlang = "latest"
-node = "latest"
-"npm:@trailhq/trail-code" = "latest"
+elixir = { version = "latest", auto_update = true }
+erlang = { version = "latest", auto_update = true }
+node = { version = "latest", auto_update = true }

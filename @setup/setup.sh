@@ -1,5 +1,5 @@
 # Repository
-mv AGENTS.md CLAUDE.md
+ln -s AGENTS.md CLAUDE.md
 mise run agentic:init
 
 # Claude Code
