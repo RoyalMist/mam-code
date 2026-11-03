@@ -120,6 +120,9 @@ config :phoenix_live_view,
 # at the `config/runtime.exs`.
 config :mam_code, MamCode.Mailer, adapter: Swoosh.Adapters.Local
 
+# Sender used for outgoing transactional emails (e.g. magic links)
+config :mam_code, :mailer_from, {"noreply", "noreply@example.com"}
+
 # Configure esbuild (the version is required)
 config :esbuild,
   version: "0.25.4",

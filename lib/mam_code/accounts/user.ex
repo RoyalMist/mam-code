@@ -1,4 +1,8 @@
 defmodule MamCode.Accounts.User do
+  @moduledoc """
+  Ash resource for application users, authenticated via magic link with remember-me support.
+  """
+
   use Ash.Resource,
     otp_app: :mam_code,
     domain: MamCode.Accounts,

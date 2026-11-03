@@ -1,4 +1,8 @@
 defmodule MamCode.Secrets do
+  @moduledoc """
+  Supplies AshAuthentication secrets, such as the token signing secret, from application config.
+  """
+
   use AshAuthentication.Secret
 
   def secret_for(

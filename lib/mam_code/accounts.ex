@@ -1,4 +1,8 @@
 defmodule MamCode.Accounts do
+  @moduledoc """
+  Ash domain for user accounts and their authentication tokens.
+  """
+
   use Ash.Domain, otp_app: :mam_code, extensions: [AshAdmin.Domain]
 
   admin do

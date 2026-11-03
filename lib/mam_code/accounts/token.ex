@@ -1,4 +1,8 @@
 defmodule MamCode.Accounts.Token do
+  @moduledoc """
+  Ash resource storing AshAuthentication tokens (sign-in, magic link, revocations).
+  """
+
   use Ash.Resource,
     otp_app: :mam_code,
     domain: MamCode.Accounts,
