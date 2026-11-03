@@ -1,4 +1,3 @@
 [tools]
 elixir = { version = "latest", auto_update = true }
 erlang = { version = "latest", auto_update = true }
-node = { version = "latest", auto_update = true }
