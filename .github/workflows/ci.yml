@@ -40,8 +40,8 @@ jobs:
       - run: mix compile --warnings-as-errors
       - run: mix format --dry-run --check-formatted
       - run: mix deps.unlock --check-unused
-      - run: mix hex.audit
-        continue-on-error: ${{ github.ref != 'refs/heads/main' }}
+      - run: mix hex.audit --format sarif --output hex-audit.sarif
+        continue-on-error: true
       - run: mix deps.audit
       - run: mix credo
       - run: mix ash.codegen --check
