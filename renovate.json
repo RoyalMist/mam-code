@@ -1,6 +1,29 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
+  "automerge": true,
+  "autoApprove": true,
+  "constraints": {
+    "erlang": "^29"
+  },
+  "extends": ["config:recommended"],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["**/config/config.exs"],
+      "matchStrings": [
+        "config :esbuild,\\s+version: \"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "evanw/esbuild",
+      "datasourceTemplate": "github-releases"
+    },
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["**/config/config.exs"],
+      "matchStrings": [
+        "config :tailwind,\\s+version: \"(?<currentValue>[^\"]+)\""
+      ],
+      "depNameTemplate": "tailwindlabs/tailwindcss",
+      "datasourceTemplate": "github-releases"
+    }
   ]
 }
