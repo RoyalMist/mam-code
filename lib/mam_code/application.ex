@@ -20,6 +20,7 @@ defmodule MamCode.Application do
       # Start to serve requests, typically the last entry
       {DNSCluster, query: Application.get_env(:mam_code, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: MamCode.PubSub},
+      {MamCode.RateLimit, clean_period: :timer.minutes(1)},
       MamCodeWeb.Endpoint,
       {AshAuthentication.Supervisor, [otp_app: :mam_code]}
     ]

@@ -28,11 +28,64 @@ defmodule MamCodeWeb.ConnCase do
       import Plug.Conn
       import Phoenix.ConnTest
       import MamCodeWeb.ConnCase
+      import MamCode.Unique
     end
   end
 
   setup tags do
     MamCode.DataCase.setup_sandbox(tags)
     {:ok, conn: Phoenix.ConnTest.build_conn()}
+  end
+
+  @doc """
+  Gives the conn a unique peer IP, so per-IP rate-limit buckets (shared
+  global ETS state) never collide between tests.
+  """
+  def put_unique_peer(conn) do
+    Plug.Test.put_peer_data(conn, %{
+      address: MamCode.Unique.unique_ip_tuple(),
+      port: 1,
+      ssl_cert: nil
+    })
+  end
+
+  @doc """
+  Requests a magic link for `email` through the domain action and returns the
+  token from the delivered email. The email is consumed from the mailbox.
+  """
+  def magic_link_token(email) do
+    :ok =
+      MamCode.Accounts.User
+      |> Ash.ActionInput.for_action(:request_magic_link, %{email: email},
+        context: %{
+          private: %{ash_authentication?: true, mam_client_ip: MamCode.Unique.unique_ip()}
+        }
+      )
+      |> Ash.run_action()
+
+    receive do
+      {:email, %{html_body: html}} ->
+        [_, token] = Regex.run(~r{/magic_link/([^"<\s]+)}, html)
+        token
+    after
+      0 -> raise "no magic link email was sent to #{email}"
+    end
+  end
+
+  @doc """
+  Signs `email` in through the real magic-link sign-in POST and returns a
+  recycled conn carrying the session cookie.
+  """
+  def sign_in(conn, email, params \\ %{}) do
+    token = magic_link_token(email)
+
+    conn
+    |> Phoenix.ConnTest.dispatch(
+      MamCodeWeb.Endpoint,
+      :post,
+      "/auth/user/magic_link",
+      %{"user" => Map.put(params, "token", token)}
+    )
+    |> Phoenix.ConnTest.recycle()
   end
 end

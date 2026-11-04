@@ -73,6 +73,46 @@ defmodule MamCodeWeb.Layouts do
   end
 
   @doc """
+  Renders the sign-in shell: the homepage's fixed-light paper look with the
+  logo mark and a centered card. Deliberately ignores the theme toggle, like
+  the homepage, so it never switches to dark mode.
+
+  ## Examples
+
+      <Layouts.auth flash={@flash}>
+        <h1>Sign in</h1>
+      </Layouts.auth>
+  """
+  attr :flash, :map, required: true, doc: "the map of flash messages"
+  slot :inner_block, required: true
+
+  def auth(assigns) do
+    ~H"""
+    <.flash_group flash={@flash} />
+    <div class="flex min-h-screen flex-col bg-paper text-ink antialiased">
+      <header class="px-6 py-5 sm:px-10 lg:px-14 lg:py-6">
+        <a
+          href={~p"/"}
+          id="auth-home-link"
+          class="inline-flex items-center gap-2.5 text-lg font-extrabold tracking-tight"
+        >
+          <span class="grid size-7 place-items-center rounded-lg bg-ink" aria-hidden="true">
+            <span class="h-3 w-0.5 scale-y-60 rounded-sm bg-white shadow-[-6px_0_0_white,6px_0_0_white]"></span>
+          </span>
+          Mam
+        </a>
+      </header>
+
+      <main class="flex flex-1 items-start justify-center px-6 pt-8 pb-16 sm:items-center sm:pt-0">
+        <div class="w-full max-w-md rounded-3xl border border-black/[0.06] bg-white p-8 shadow-[0_30px_60px_-30px_rgb(23_22_26/0.25)] sm:p-10">
+          {render_slot(@inner_block)}
+        </div>
+      </main>
+    </div>
+    """
+  end
+
+  @doc """
   Shows the flash group with standard titles and content.
 
   ## Examples

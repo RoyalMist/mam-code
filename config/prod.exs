@@ -19,6 +19,9 @@ config :mam_code, MamCodeWeb.Endpoint,
     ]
   ]
 
+# Session cookie is only sent over HTTPS. Read at compile time by the endpoint.
+config :mam_code, :secure_session_cookie, true
+
 # Configure Swoosh API Client
 config :swoosh, api_client: Swoosh.ApiClient.Req
 

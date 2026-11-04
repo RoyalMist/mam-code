@@ -40,7 +40,7 @@
           Log in
         </a>
         <a
-          href={~p"/register"}
+          href={~p"/sign-in"}
           id="register-link"
           class="inline-flex h-10 items-center rounded-full bg-ink px-4.5 text-sm font-semibold text-white transition hover:-translate-y-px hover:bg-[#2d2b33]"
         >
@@ -61,7 +61,7 @@
         </p>
         <div class="flex flex-wrap items-center gap-3.5">
           <a
-            href={if @current_user, do: ~p"/", else: ~p"/register"}
+            href={if @current_user, do: ~p"/", else: ~p"/sign-in"}
             id="hero-cta"
             class="inline-flex h-13 items-center rounded-full bg-ink px-6.5 text-base font-semibold text-white transition hover:-translate-y-px hover:bg-[#2d2b33]"
           >

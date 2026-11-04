@@ -92,8 +92,16 @@ config :spark,
 config :mam_code,
   ecto_repos: [MamCode.Repo],
   generators: [timestamp_type: :utc_datetime],
-  ash_domains: [MamCode.Accounts],
-  ash_authentication: [return_error_on_invalid_magic_link_token?: true]
+  ash_domains: [MamCode.Accounts]
+
+# Magic-link tokens travel in params and paths; keep them out of logs.
+config :phoenix, :filter_parameters, ["password", "token", "secret"]
+
+# Per-bucket limits for magic-link requests: {limit, window_ms}.
+config :mam_code, :magic_link_rate_limits,
+  ip: {10, :timer.minutes(1)},
+  global: {300, :timer.minutes(1)},
+  email: {3, :timer.minutes(10)}
 
 # Configure the endpoint
 config :mam_code, MamCodeWeb.Endpoint,

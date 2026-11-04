@@ -29,6 +29,14 @@ config :mam_code, MamCodeWeb.Endpoint,
   secret_key_base: "t1DFqKzOAAYLvDc8QuL826ETXvzkIOn2A7+2LRnTlU8g/xToIwfzvgYyU5UKErc0",
   server: false
 
+# The global magic-link bucket is shared by the whole suite; keep it out of the way.
+# Day-long ip/email windows keep the limits but stop a run that crosses a
+# minute boundary from resetting a bucket mid-test.
+config :mam_code, :magic_link_rate_limits,
+  ip: {10, :timer.hours(24)},
+  global: {100_000, :timer.minutes(1)},
+  email: {3, :timer.hours(24)}
+
 # In test we don't send emails
 config :mam_code, MamCode.Mailer, adapter: Swoosh.Adapters.Test
 
