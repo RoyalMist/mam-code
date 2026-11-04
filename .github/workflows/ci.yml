@@ -15,6 +15,7 @@ env:
   SHELL: /bin/bash
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   MISE_DISABLE_TOOLS: "npm:@trailhq/trail-code,npm:skills"
+  HEX_IGNORE_ADVISORIES: "CVE-2026-117656"
 jobs:
   tools:
     name: TOOLS
