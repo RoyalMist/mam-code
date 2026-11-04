@@ -28,7 +28,6 @@ jobs:
     runs-on: ubuntu-26.04
     env:
       MIX_ENV: dev
-      HEX_IGNORE_ADVISORIES: "CVE-2026-117656"
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: jdx/mise-action@v5
