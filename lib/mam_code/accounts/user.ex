@@ -12,9 +12,7 @@ defmodule MamCode.Accounts.User do
 
   authentication do
     add_ons do
-      log_out_everywhere do
-        apply_on_password_change? true
-      end
+      log_out_everywhere()
     end
 
     tokens do
@@ -91,7 +89,16 @@ defmodule MamCode.Accounts.User do
         allow_nil? false
       end
 
-      run AshAuthentication.Strategy.MagicLink.Request
+      validate string_length(:email, max: 254)
+
+      validate match(:email, ~r/^[^\s@<>"]+@[^\s@<>"]+\.[^\s@<>"]+$/),
+        message: "must be a valid email address"
+
+      # Blocks look-alike (homoglyph) domains on the sign-in landing page.
+      validate match(:email, ~r/\A[\x21-\x7E]+\z/),
+        message: "must use only plain (ASCII) characters"
+
+      run MamCode.Accounts.User.Actions.RequestMagicLink
     end
   end
 

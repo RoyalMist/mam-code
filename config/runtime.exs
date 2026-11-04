@@ -70,7 +70,8 @@ if config_env() == :prod do
       You can generate one by calling: mix phx.gen.secret
       """
 
-  host = System.get_env("PHX_HOST") || "example.com"
+  # Magic-link emails are built from this host, so never fall back to a default.
+  host = System.fetch_env!("PHX_HOST")
 
   config :mam_code, :dns_cluster_query, System.get_env("DNS_CLUSTER_QUERY")
 
@@ -132,21 +133,31 @@ if config_env() == :prod do
   #
   # Check `Plug.SSL` for all available options in `force_ssl`.
 
-  # ## Configuring the mailer
-  #
-  # In production you need to configure the mailer to use a different adapter.
-  # Here is an example configuration for Mailgun:
-  #
-  #     config :mam_code, MamCode.Mailer,
-  #       adapter: Swoosh.Adapters.Mailgun,
-  #       api_key: System.get_env("MAILGUN_API_KEY"),
-  #       domain: System.get_env("MAILGUN_DOMAIN")
-  #
-  # Most non-SMTP adapters require an API client. Swoosh supports Req, Hackney,
-  # and Finch out-of-the-box. This configuration is typically done at
-  # compile-time in your config/prod.exs:
-  #
-  #     config :swoosh, :api_client, Swoosh.ApiClient.Req
-  #
-  # See https://swoosh.hexdocs.pm/Swoosh.html#module-installation for details.
+  # Transactional email goes through Resend (API client set in config/prod.exs).
+  # Keep Resend click tracking off: it would rewrite sign-in links.
+  config :mam_code, MamCode.Mailer,
+    adapter: Swoosh.Adapters.Resend,
+    api_key: System.fetch_env!("RESEND_API_KEY")
+
+  config :mam_code, :mailer_from, {"Mam", System.fetch_env!("MAILER_FROM")}
+
+  # Number of reverse proxies in front of the app that append to
+  # X-Forwarded-For. Used to find the client IP for rate limiting. Required:
+  # a wrong value either trusts a spoofable entry or buckets every client
+  # under the proxy's IP, so there is no safe default.
+  trusted_proxy_hops =
+    with value when is_binary(value) <- System.get_env("TRUSTED_PROXY_HOPS"),
+         {hops, ""} when hops >= 0 <- Integer.parse(String.trim(value)) do
+      hops
+    else
+      _ ->
+        raise """
+        environment variable TRUSTED_PROXY_HOPS is missing or invalid.
+        Set it to the number of reverse proxies in front of the app that append
+        to X-Forwarded-For (an integer >= 0), e.g. 1 behind a single load
+        balancer, or 0 when clients connect directly.
+        """
+    end
+
+  config :mam_code, :trusted_proxy_hops, trusted_proxy_hops
 end

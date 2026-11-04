@@ -105,6 +105,7 @@
   --color-brand: oklch(58% 0.233 277.12);
   --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
   --animate-eq: eq 900ms ease-in-out infinite alternate;
+  --animate-fade-up: fade-up 350ms ease-out both;
 
   @keyframes eq {
     from {
@@ -112,6 +113,13 @@
     }
     to {
       transform: scaleY(1);
+    }
+  }
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
     }
   }
 }

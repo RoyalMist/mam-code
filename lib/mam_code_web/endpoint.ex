@@ -8,12 +8,13 @@ defmodule MamCodeWeb.Endpoint do
     store: :cookie,
     key: "_mam_code_key",
     signing_salt: "8yofYv77",
-    same_site: "Lax"
+    same_site: "Lax",
+    secure: Application.compile_env(:mam_code, :secure_session_cookie, false)
   ]
 
   socket "/live", Phoenix.LiveView.Socket,
-    websocket: [connect_info: [session: @session_options]],
-    longpoll: [connect_info: [session: @session_options]]
+    websocket: [connect_info: [:peer_data, :x_headers, session: @session_options]],
+    longpoll: [connect_info: [:peer_data, :x_headers, session: @session_options]]
 
   # Serve at "/" the static files from "priv/static" directory.
   #
@@ -47,7 +48,7 @@ defmodule MamCodeWeb.Endpoint do
     cookie_key: "request_logger"
 
   plug Plug.RequestId
-  plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint]
+  plug Plug.Telemetry, event_prefix: [:phoenix, :endpoint], log: {__MODULE__, :log_level, []}
 
   plug Plug.Parsers,
     parsers: [:urlencoded, :multipart, :json, AshJsonApi.Plug.Parser],
@@ -58,4 +59,9 @@ defmodule MamCodeWeb.Endpoint do
   plug Plug.Head
   plug Plug.Session, @session_options
   plug MamCodeWeb.Router
+
+  # Magic-link paths carry a live sign-in token, so they are never logged.
+  @doc false
+  def log_level(%{path_info: ["magic_link" | _]}), do: false
+  def log_level(_conn), do: :info
 end

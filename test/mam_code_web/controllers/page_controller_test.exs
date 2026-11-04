@@ -6,8 +6,8 @@ defmodule MamCodeWeb.PageControllerTest do
     html = html_response(conn, 200)
     document = LazyHTML.from_document(html)
 
-    assert LazyHTML.query(document, "#hero-cta[href='/register']") |> Enum.count() == 1
-    assert LazyHTML.query(document, "#register-link") |> Enum.count() == 1
+    assert LazyHTML.query(document, "#hero-cta[href='/sign-in']") |> Enum.count() == 1
+    assert LazyHTML.query(document, "#register-link[href='/sign-in']") |> Enum.count() == 1
     assert LazyHTML.query(document, "#sign-in-link[href='/sign-in']") |> Enum.count() == 1
     assert LazyHTML.query(document, "#open-app-link") |> Enum.count() == 0
   end
