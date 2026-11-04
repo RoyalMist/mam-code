@@ -1,0 +1,1753 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mam — music streaming homepage explorations</title>
+    <meta name="tidewave:canvas:version" content="1" />
+    <script src="https://tidewave.ai/tc/canvas.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ---------- shared tokens (derived from app.css dark theme) ---------- */
+      design-card {
+        font-family: "Inter", system-ui, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        --base-100: oklch(30.33% 0.016 252.42);
+        --base-200: oklch(25.26% 0.014 253.1);
+        --base-300: oklch(20.15% 0.012 254.09);
+        --base-content: oklch(97.8% 0.029 256.85);
+        --primary: oklch(58% 0.233 277.12);
+        --primary-soft: oklch(70% 0.18 277.12);
+        --accent: oklch(60% 0.25 292.72);
+        --muted: oklch(97.8% 0.029 256.85 / 0.55);
+        --faint: oklch(97.8% 0.029 256.85 / 0.08);
+        --line: oklch(97.8% 0.029 256.85 / 0.1);
+      }
+      design-card * {
+        box-sizing: border-box;
+      }
+      design-card a {
+        color: inherit;
+        text-decoration: none;
+      }
+      design-card button {
+        font: inherit;
+        cursor: pointer;
+      }
+
+      /* album art generated from gradients so the canvas stays self-contained */
+      .art {
+        border-radius: 8px;
+        background: var(--art, linear-gradient(135deg, #6366f1, #a855f7));
+        box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.6);
+        position: relative;
+        overflow: hidden;
+      }
+      .art::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.25), transparent 50%),
+          radial-gradient(circle at 80% 90%, rgb(0 0 0 / 0.35), transparent 50%);
+      }
+      .art-1 { --art: linear-gradient(135deg, #f97316, #db2777); }
+      .art-2 { --art: linear-gradient(135deg, #0ea5e9, #6366f1); }
+      .art-3 { --art: linear-gradient(135deg, #22c55e, #0f766e); }
+      .art-4 { --art: linear-gradient(135deg, #fbbf24, #ef4444); }
+      .art-5 { --art: linear-gradient(135deg, #a855f7, #1e1b4b); }
+      .art-6 { --art: linear-gradient(135deg, #e11d48, #581c87); }
+      .art-7 { --art: linear-gradient(135deg, #14b8a6, #3b82f6); }
+      .art-8 { --art: linear-gradient(135deg, #f5f5f4, #78716c); }
+
+      .play-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border: 0;
+        border-radius: 999px;
+        background: var(--primary);
+        color: white;
+        transition: transform 150ms ease, filter 150ms ease;
+      }
+      .play-btn:hover {
+        transform: scale(1.06);
+        filter: brightness(1.1);
+      }
+      .play-btn svg {
+        width: 45%;
+        height: 45%;
+        fill: currentColor;
+        margin-left: 6%;
+      }
+
+      /* ========== 1a: App shell (sidebar + content + player) ========== */
+      .shell {
+        width: 1280px;
+        height: 820px;
+        display: grid;
+        grid-template-columns: 240px 1fr;
+        grid-template-rows: 1fr 84px;
+        background: var(--base-300);
+        color: var(--base-content);
+        overflow: hidden;
+        border-radius: 12px;
+      }
+      .shell-side {
+        background: var(--base-300);
+        border-right: 1px solid var(--line);
+        padding: 24px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 800;
+        font-size: 20px;
+        letter-spacing: -0.03em;
+        padding: 0 8px;
+      }
+      .brand-mark {
+        width: 28px;
+        height: 28px;
+        border-radius: 8px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        display: grid;
+        place-items: center;
+      }
+      .brand-mark span {
+        width: 3px;
+        height: 12px;
+        background: white;
+        border-radius: 2px;
+        box-shadow: -6px 0 0 white, 6px 0 0 white;
+        transform: scaleY(0.6);
+      }
+      .brand-mark span::before,
+      .brand-mark span::after {
+        content: "";
+      }
+      .nav {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+      .nav-label {
+        font-size: 11px;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        padding: 0 10px 8px;
+      }
+      .nav a {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 10px;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--muted);
+        transition: background 120ms ease, color 120ms ease;
+      }
+      .nav a:hover {
+        background: var(--faint);
+        color: var(--base-content);
+      }
+      .nav a.active {
+        background: var(--faint);
+        color: var(--base-content);
+      }
+      .nav a svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .nav .pl {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .nav .pl .art {
+        width: 28px;
+        height: 28px;
+        border-radius: 5px;
+        box-shadow: none;
+      }
+      .shell-main {
+        position: relative;
+        overflow: hidden;
+        background: var(--base-100);
+      }
+      .prototype-viewport {
+        height: 100%;
+        overflow: auto;
+      }
+      .topbar {
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 32px;
+        background: linear-gradient(to bottom, var(--base-100), transparent);
+        backdrop-filter: blur(6px);
+      }
+      .search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 380px;
+        height: 40px;
+        padding: 0 14px;
+        border-radius: 999px;
+        background: var(--base-300);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .search svg {
+        width: 16px;
+        height: 16px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 2;
+      }
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #fbbf24, #f97316);
+        border: 2px solid var(--base-300);
+      }
+      .hero {
+        margin: 8px 32px 0;
+        height: 320px;
+        border-radius: 16px;
+        position: relative;
+        overflow: hidden;
+        background:
+          radial-gradient(ellipse at 20% 50%, oklch(58% 0.233 277.12 / 0.9), transparent 60%),
+          radial-gradient(ellipse at 90% 10%, oklch(60% 0.25 292.72 / 0.6), transparent 50%),
+          linear-gradient(135deg, #1e1b4b, #0f172a);
+        display: grid;
+        grid-template-columns: 1fr 260px;
+        align-items: end;
+        padding: 32px;
+      }
+      .hero .eyebrow {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: oklch(90% 0.05 277);
+        opacity: 0.8;
+      }
+      .hero h1 {
+        margin: 10px 0 8px;
+        font-size: 44px;
+        line-height: 1.02;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        max-width: 560px;
+      }
+      .hero p {
+        margin: 0 0 20px;
+        color: oklch(97% 0.02 277 / 0.75);
+        font-size: 15px;
+        max-width: 480px;
+      }
+      .hero .actions {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+      }
+      .hero .play-btn {
+        width: 48px;
+        height: 48px;
+      }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 16px;
+        border-radius: 999px;
+        border: 1px solid rgb(255 255 255 / 0.25);
+        background: rgb(255 255 255 / 0.08);
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background 120ms ease;
+      }
+      .btn-ghost:hover {
+        background: rgb(255 255 255 / 0.16);
+      }
+      .hero .art {
+        width: 220px;
+        height: 220px;
+        justify-self: end;
+        border-radius: 12px;
+        transform: rotate(3deg);
+      }
+      .section {
+        padding: 32px 32px 0;
+      }
+      .section-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        margin-bottom: 14px;
+      }
+      .section-head h2 {
+        margin: 0;
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .section-head a {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .section-head a:hover {
+        color: var(--base-content);
+      }
+      .row {
+        display: grid;
+        grid-template-columns: repeat(6, 1fr);
+        gap: 16px;
+      }
+      .card {
+        padding: 12px;
+        border-radius: 12px;
+        transition: background 150ms ease;
+        position: relative;
+      }
+      .card:hover {
+        background: var(--faint);
+      }
+      .card .art {
+        width: 100%;
+        aspect-ratio: 1;
+        margin-bottom: 10px;
+      }
+      .card .play-btn {
+        position: absolute;
+        right: 20px;
+        bottom: 62px;
+        width: 40px;
+        height: 40px;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: opacity 150ms ease, transform 150ms ease;
+        box-shadow: 0 8px 20px rgb(0 0 0 / 0.4);
+      }
+      .card:hover .play-btn {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .card b {
+        display: block;
+        font-size: 14px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .card small {
+        display: block;
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 3px;
+      }
+      .player {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr 1.4fr 1fr;
+        align-items: center;
+        padding: 0 20px;
+        background: var(--base-300);
+        border-top: 1px solid var(--line);
+      }
+      .now {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .now .art {
+        width: 52px;
+        height: 52px;
+        border-radius: 6px;
+      }
+      .now b {
+        display: block;
+        font-size: 14px;
+      }
+      .now small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .controls {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+      }
+      .controls .buttons {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        color: var(--muted);
+      }
+      .controls .buttons svg {
+        width: 18px;
+        height: 18px;
+        fill: currentColor;
+      }
+      .controls .play-btn {
+        width: 36px;
+        height: 36px;
+        background: white;
+        color: var(--base-300);
+      }
+      .bar {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 100%;
+        font-size: 11px;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .track {
+        flex: 1;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--faint);
+        position: relative;
+      }
+      .track::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        width: 38%;
+        border-radius: 2px;
+        background: var(--base-content);
+      }
+      .track::after {
+        content: "";
+        position: absolute;
+        left: 38%;
+        top: 50%;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: white;
+        transform: translate(-50%, -50%);
+        opacity: 0;
+        transition: opacity 120ms ease;
+      }
+      .player:hover .track::after {
+        opacity: 1;
+      }
+      .extras {
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        gap: 16px;
+        color: var(--muted);
+      }
+      .extras svg {
+        width: 18px;
+        height: 18px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+      }
+      .extras .track {
+        width: 100px;
+        flex: none;
+      }
+      .extras .track::before {
+        width: 70%;
+      }
+
+      /* ---------- 1a mobile companion ---------- */
+      .mobile {
+        width: 390px;
+        height: 844px;
+        border-radius: 44px;
+        background: var(--base-300);
+        color: var(--base-content);
+        overflow: hidden;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        border: 8px solid #0b0d12;
+        box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
+      }
+      .mobile .prototype-viewport {
+        flex: 1;
+        padding: 56px 20px 0;
+      }
+      .mobile .greet {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .mobile .greet h1 {
+        margin: 0;
+        font-size: 24px;
+        font-weight: 800;
+        letter-spacing: -0.03em;
+      }
+      .mobile .greet small {
+        display: block;
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 2px;
+      }
+      .chips {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 20px;
+      }
+      .chip {
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: var(--faint);
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .chip.on {
+        background: var(--base-content);
+        color: var(--base-300);
+      }
+      .quick {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        margin-bottom: 26px;
+      }
+      .quick a {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        background: var(--faint);
+        border-radius: 8px;
+        overflow: hidden;
+        font-size: 13px;
+        font-weight: 600;
+        padding-right: 8px;
+      }
+      .quick .art {
+        width: 52px;
+        height: 52px;
+        border-radius: 0;
+        box-shadow: none;
+        flex: none;
+      }
+      .mobile h2 {
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin: 0 0 12px;
+      }
+      .scroller {
+        display: flex;
+        gap: 12px;
+        overflow: hidden;
+        margin: 0 -20px 26px;
+        padding: 0 20px;
+      }
+      .scroller .item {
+        flex: none;
+        width: 140px;
+      }
+      .scroller .art {
+        width: 140px;
+        height: 140px;
+        margin-bottom: 8px;
+      }
+      .scroller b {
+        font-size: 13px;
+        display: block;
+      }
+      .scroller small {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .mini {
+        margin: 0 10px 8px;
+        padding: 8px 10px 8px 8px;
+        border-radius: 10px;
+        background: oklch(35% 0.06 277);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+      }
+      .mini .art {
+        width: 40px;
+        height: 40px;
+        border-radius: 6px;
+      }
+      .mini b {
+        display: block;
+      }
+      .mini small {
+        color: var(--muted);
+        font-size: 11px;
+      }
+      .mini .play-btn {
+        margin-left: auto;
+        width: 32px;
+        height: 32px;
+        background: transparent;
+      }
+      .tabbar {
+        height: 84px;
+        border-top: 1px solid var(--line);
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        padding-top: 10px;
+        font-size: 10px;
+        font-weight: 600;
+        color: var(--muted);
+        text-align: center;
+      }
+      .tabbar div {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+      }
+      .tabbar .on {
+        color: var(--base-content);
+      }
+      .tabbar svg {
+        width: 22px;
+        height: 22px;
+        stroke: currentColor;
+        fill: none;
+        stroke-width: 1.8;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* ========== 1b: Editorial landing (light, signed-out) ========== */
+      .landing {
+        width: 1280px;
+        height: 820px;
+        background: #faf9f6;
+        color: #17161a;
+        overflow: hidden;
+        border-radius: 12px;
+        position: relative;
+        --ink-muted: #6f6c75;
+      }
+      .landing .prototype-viewport {
+        height: 100%;
+        overflow: auto;
+      }
+      .landing header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 24px 56px;
+      }
+      .landing .brand {
+        font-size: 18px;
+      }
+      .landing .brand-mark {
+        background: #17161a;
+      }
+      .landing nav {
+        display: flex;
+        gap: 28px;
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+      .landing nav a:hover {
+        color: #17161a;
+      }
+      .landing .auth {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn-dark {
+        display: inline-flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 18px;
+        border-radius: 999px;
+        background: #17161a;
+        color: white;
+        font-size: 14px;
+        font-weight: 600;
+        transition: transform 120ms ease, background 120ms ease;
+      }
+      .btn-dark:hover {
+        background: #2d2b33;
+        transform: translateY(-1px);
+      }
+      .btn-text {
+        display: inline-flex;
+        align-items: center;
+        height: 40px;
+        padding: 0 14px;
+        font-size: 14px;
+        font-weight: 600;
+        color: #17161a;
+      }
+      .landing-hero {
+        display: grid;
+        grid-template-columns: 1.05fr 1fr;
+        gap: 40px;
+        padding: 48px 56px 0;
+        align-items: center;
+      }
+      .landing-hero h1 {
+        font-family: "Instrument Serif", Georgia, serif;
+        font-weight: 400;
+        font-size: 84px;
+        line-height: 0.95;
+        letter-spacing: -0.02em;
+        margin: 0 0 24px;
+      }
+      .landing-hero h1 em {
+        font-style: italic;
+        color: var(--primary);
+      }
+      .landing-hero p {
+        font-size: 18px;
+        line-height: 1.5;
+        color: var(--ink-muted);
+        max-width: 480px;
+        margin: 0 0 32px;
+      }
+      .landing-hero .cta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .landing-hero .cta .btn-dark {
+        height: 52px;
+        padding: 0 26px;
+        font-size: 16px;
+      }
+      .landing-hero .cta small {
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+      .collage {
+        position: relative;
+        height: 520px;
+      }
+      .collage .art {
+        position: absolute;
+        border-radius: 14px;
+        box-shadow: 0 30px 60px -20px rgb(0 0 0 / 0.35);
+        transition: transform 300ms ease;
+      }
+      .collage .art:hover {
+        transform: translateY(-6px) rotate(0deg) !important;
+      }
+      .collage .a1 { width: 240px; height: 240px; left: 40px; top: 20px; transform: rotate(-6deg); }
+      .collage .a2 { width: 200px; height: 200px; left: 300px; top: 0; transform: rotate(4deg); }
+      .collage .a3 { width: 280px; height: 280px; left: 200px; top: 200px; transform: rotate(-2deg); }
+      .collage .a4 { width: 160px; height: 160px; left: 20px; top: 300px; transform: rotate(7deg); }
+      .collage .a5 { width: 150px; height: 150px; left: 460px; top: 240px; transform: rotate(-9deg); }
+      .float-card {
+        position: absolute;
+        left: 120px;
+        top: 410px;
+        width: 300px;
+        padding: 12px;
+        border-radius: 14px;
+        background: white;
+        box-shadow: 0 20px 50px -15px rgb(0 0 0 / 0.3), 0 0 0 1px rgb(0 0 0 / 0.04);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-size: 13px;
+      }
+      .float-card .art {
+        position: static;
+        width: 44px;
+        height: 44px;
+        border-radius: 8px;
+        box-shadow: none;
+        transform: none;
+      }
+      .float-card b {
+        display: block;
+      }
+      .float-card small {
+        color: var(--ink-muted);
+      }
+      .eq {
+        margin-left: auto;
+        display: flex;
+        gap: 3px;
+        align-items: flex-end;
+        height: 18px;
+      }
+      .eq i {
+        width: 3px;
+        background: var(--primary);
+        border-radius: 2px;
+        animation: eq 900ms ease-in-out infinite alternate;
+      }
+      .eq i:nth-child(1) { height: 60%; animation-delay: 0ms; }
+      .eq i:nth-child(2) { height: 100%; animation-delay: 150ms; }
+      .eq i:nth-child(3) { height: 40%; animation-delay: 300ms; }
+      .eq i:nth-child(4) { height: 80%; animation-delay: 450ms; }
+      @keyframes eq {
+        from { transform: scaleY(0.3); }
+        to { transform: scaleY(1); }
+      }
+      .landing-foot {
+        display: flex;
+        gap: 56px;
+        padding: 36px 56px 40px;
+        border-top: 1px solid rgb(0 0 0 / 0.06);
+        margin-top: 24px;
+      }
+      .stat b {
+        display: block;
+        font-family: "Instrument Serif", Georgia, serif;
+        font-size: 32px;
+        font-weight: 400;
+        letter-spacing: -0.02em;
+      }
+      .stat small {
+        font-size: 13px;
+        color: var(--ink-muted);
+      }
+
+      /* ========== 1c: Live pulse (real-time, Phoenix flavoured) ========== */
+      .pulse {
+        width: 1280px;
+        height: 820px;
+        background: #07080c;
+        color: #f4f4f8;
+        overflow: hidden;
+        border-radius: 12px;
+        position: relative;
+        display: grid;
+        grid-template-rows: 64px 1fr;
+      }
+      .pulse::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(900px 500px at 70% -10%, oklch(58% 0.233 277.12 / 0.35), transparent 60%),
+          radial-gradient(600px 400px at 0% 100%, oklch(60% 0.25 292.72 / 0.25), transparent 60%);
+        pointer-events: none;
+      }
+      .pulse > * {
+        position: relative;
+      }
+      .pulse-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 32px;
+        border-bottom: 1px solid rgb(255 255 255 / 0.08);
+      }
+      .pulse-top .brand {
+        font-size: 18px;
+      }
+      .pulse-top nav {
+        display: flex;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: rgb(255 255 255 / 0.05);
+        border: 1px solid rgb(255 255 255 / 0.06);
+      }
+      .pulse-top nav a {
+        padding: 7px 14px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 600;
+        color: rgb(255 255 255 / 0.55);
+        transition: all 120ms ease;
+      }
+      .pulse-top nav a:hover {
+        color: white;
+      }
+      .pulse-top nav a.on {
+        background: rgb(255 255 255 / 0.12);
+        color: white;
+      }
+      .pulse-top .right {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .live-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        height: 32px;
+        padding: 0 12px;
+        border-radius: 999px;
+        background: oklch(58% 0.233 277.12 / 0.15);
+        border: 1px solid oklch(58% 0.233 277.12 / 0.5);
+        font-size: 12px;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+      }
+      .dot {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: #4ade80;
+        box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6);
+        animation: ping 1.6s ease-out infinite;
+      }
+      @keyframes ping {
+        from { box-shadow: 0 0 0 0 rgb(74 222 128 / 0.6); }
+        to { box-shadow: 0 0 0 8px rgb(74 222 128 / 0); }
+      }
+      .pulse-body {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 24px;
+        padding: 28px 32px;
+        overflow: hidden;
+      }
+      .pulse-main {
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+      .big-now {
+        display: grid;
+        grid-template-columns: 260px 1fr;
+        gap: 28px;
+        align-items: center;
+      }
+      .big-now .art {
+        width: 260px;
+        height: 260px;
+        border-radius: 16px;
+        box-shadow: 0 30px 80px -20px oklch(58% 0.233 277.12 / 0.6);
+      }
+      .big-now .eyebrow {
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--primary-soft);
+      }
+      .big-now h1 {
+        margin: 10px 0 4px;
+        font-size: 48px;
+        font-weight: 800;
+        letter-spacing: -0.04em;
+        line-height: 1;
+      }
+      .big-now .artist {
+        font-size: 18px;
+        color: rgb(255 255 255 / 0.6);
+      }
+      .wave {
+        display: flex;
+        align-items: center;
+        gap: 2px;
+        height: 56px;
+        margin: 22px 0 18px;
+      }
+      .wave i {
+        flex: 1;
+        border-radius: 2px;
+        background: rgb(255 255 255 / 0.18);
+        height: var(--h);
+      }
+      .wave i.done {
+        background: var(--primary-soft);
+      }
+      .big-now .meta {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .big-now .play-btn {
+        width: 52px;
+        height: 52px;
+      }
+      .listeners {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 13px;
+        color: rgb(255 255 255 / 0.6);
+      }
+      .faces {
+        display: flex;
+      }
+      .faces i {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        border: 2px solid #07080c;
+        margin-left: -8px;
+        background: linear-gradient(135deg, #f472b6, #a855f7);
+      }
+      .faces i:first-child { margin-left: 0; }
+      .faces i:nth-child(2) { background: linear-gradient(135deg, #34d399, #0ea5e9); }
+      .faces i:nth-child(3) { background: linear-gradient(135deg, #fbbf24, #f97316); }
+      .faces i:nth-child(4) { background: linear-gradient(135deg, #60a5fa, #6366f1); }
+      .trend-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .trend-head h2 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+      .trend-head small {
+        font-size: 12px;
+        color: rgb(255 255 255 / 0.5);
+      }
+      .trend {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 14px;
+      }
+      .trend .t {
+        padding: 10px;
+        border-radius: 14px;
+        background: rgb(255 255 255 / 0.04);
+        border: 1px solid rgb(255 255 255 / 0.06);
+        transition: background 150ms ease, transform 150ms ease;
+      }
+      .trend .t:hover {
+        background: rgb(255 255 255 / 0.08);
+        transform: translateY(-2px);
+      }
+      .trend .art {
+        width: 100%;
+        aspect-ratio: 1;
+        border-radius: 10px;
+        margin-bottom: 10px;
+      }
+      .trend b {
+        display: block;
+        font-size: 13px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .trend small {
+        display: block;
+        font-size: 11px;
+        color: rgb(255 255 255 / 0.5);
+        margin-top: 2px;
+      }
+      .trend .delta {
+        margin-top: 8px;
+        font-size: 11px;
+        font-weight: 600;
+        color: #4ade80;
+      }
+      .trend .delta.down {
+        color: #fb7185;
+      }
+      .feed {
+        border-radius: 16px;
+        background: rgb(255 255 255 / 0.04);
+        border: 1px solid rgb(255 255 255 / 0.08);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      .feed-head {
+        padding: 16px 18px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid rgb(255 255 255 / 0.08);
+        font-size: 14px;
+        font-weight: 700;
+      }
+      .feed-head small {
+        font-size: 11px;
+        font-weight: 500;
+        color: rgb(255 255 255 / 0.5);
+      }
+      .feed-list {
+        flex: 1;
+        overflow: hidden;
+        padding: 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        mask-image: linear-gradient(to bottom, black 75%, transparent);
+      }
+      .ev {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 8px;
+        border-radius: 10px;
+        font-size: 13px;
+        transition: background 120ms ease;
+      }
+      .ev:hover {
+        background: rgb(255 255 255 / 0.06);
+      }
+      .ev .who {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        flex: none;
+        background: linear-gradient(135deg, #f472b6, #a855f7);
+      }
+      .ev:nth-child(2n) .who { background: linear-gradient(135deg, #34d399, #0ea5e9); }
+      .ev:nth-child(3n) .who { background: linear-gradient(135deg, #fbbf24, #f97316); }
+      .ev .art {
+        width: 32px;
+        height: 32px;
+        border-radius: 6px;
+        box-shadow: none;
+        flex: none;
+        margin-left: auto;
+      }
+      .ev span {
+        color: rgb(255 255 255 / 0.55);
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .ev span b {
+        color: #f4f4f8;
+        font-weight: 600;
+      }
+      .ev time {
+        font-size: 11px;
+        color: rgb(255 255 255 / 0.35);
+        flex: none;
+      }
+      .ev.new {
+        animation: slide-in 400ms ease;
+        background: oklch(58% 0.233 277.12 / 0.12);
+      }
+      @keyframes slide-in {
+        from { opacity: 0; transform: translateY(-8px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      /* ========== 2a/2b: Live pulse, light mode ========== */
+      .pulse.light {
+        background: #f5f5f8;
+        color: #15151a;
+      }
+      .pulse.light.warm {
+        background: #faf9f6;
+      }
+      .pulse.light::before {
+        background:
+          radial-gradient(900px 500px at 70% -10%, oklch(58% 0.233 277.12 / 0.16), transparent 60%),
+          radial-gradient(600px 400px at 0% 100%, oklch(60% 0.25 292.72 / 0.12), transparent 60%);
+      }
+      .pulse.light .pulse-top {
+        border-bottom-color: rgb(0 0 0 / 0.08);
+      }
+      .pulse.light .pulse-top nav {
+        background: rgb(0 0 0 / 0.05);
+        border-color: rgb(0 0 0 / 0.06);
+      }
+      .pulse.light .pulse-top nav a {
+        color: rgb(0 0 0 / 0.55);
+      }
+      .pulse.light .pulse-top nav a:hover {
+        color: #15151a;
+      }
+      .pulse.light .pulse-top nav a.on {
+        background: #ffffff;
+        color: #15151a;
+        box-shadow: 0 1px 3px rgb(0 0 0 / 0.1);
+      }
+      .pulse.light .live-pill {
+        background: oklch(58% 0.233 277.12 / 0.1);
+        border-color: oklch(58% 0.233 277.12 / 0.35);
+        color: oklch(45% 0.2 277.12);
+      }
+      .pulse.light .big-now .eyebrow {
+        color: var(--primary);
+      }
+      .pulse.light .big-now .artist {
+        color: rgb(0 0 0 / 0.55);
+      }
+      .pulse.light .big-now .art {
+        box-shadow: 0 30px 80px -20px oklch(58% 0.233 277.12 / 0.45);
+      }
+      .pulse.light .wave i {
+        background: rgb(0 0 0 / 0.12);
+      }
+      .pulse.light .wave i.done {
+        background: var(--primary);
+      }
+      .pulse.light .listeners {
+        color: rgb(0 0 0 / 0.55);
+      }
+      .pulse.light .listeners .hi {
+        color: #15151a;
+      }
+      .pulse.light .faces i {
+        border-color: #f5f5f8;
+      }
+      .pulse.light.warm .faces i {
+        border-color: #faf9f6;
+      }
+      .pulse.light .trend-head small {
+        color: rgb(0 0 0 / 0.45);
+      }
+      .pulse.light .trend .t {
+        background: #ffffff;
+        border-color: rgb(0 0 0 / 0.06);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+      }
+      .pulse.light .trend .t:hover {
+        background: #ffffff;
+        box-shadow: 0 12px 30px -12px rgb(0 0 0 / 0.2);
+      }
+      .pulse.light .trend small {
+        color: rgb(0 0 0 / 0.5);
+      }
+      .pulse.light .trend .delta {
+        color: #16a34a;
+      }
+      .pulse.light .trend .delta.down {
+        color: #e11d48;
+      }
+      .pulse.light .feed {
+        background: #ffffff;
+        border-color: rgb(0 0 0 / 0.08);
+        box-shadow: 0 1px 2px rgb(0 0 0 / 0.04);
+      }
+      .pulse.light .feed-head {
+        border-bottom-color: rgb(0 0 0 / 0.06);
+      }
+      .pulse.light .feed-head small {
+        color: rgb(0 0 0 / 0.5);
+      }
+      .pulse.light .ev:hover {
+        background: rgb(0 0 0 / 0.04);
+      }
+      .pulse.light .ev span {
+        color: rgb(0 0 0 / 0.55);
+      }
+      .pulse.light .ev span b {
+        color: #15151a;
+      }
+      .pulse.light .ev time {
+        color: rgb(0 0 0 / 0.35);
+      }
+      .pulse.light .ev.new {
+        background: oklch(58% 0.233 277.12 / 0.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <design-document theme="auto">
+      <design-round marker="2">
+        <design-header>Live pulse in light mode</design-header>
+        <design-note>
+          Light-mode take on <design-link marker="1c"></design-link>. Same layout and
+          data, inverted palette: white cards on a tinted surface, the indigo glow
+          softened, waveform and momentum colours re-tuned for contrast on light.
+          Two surface tints to compare. Hover states and the live pulse still animate.
+        </design-note>
+        <design-options>
+          <design-option marker="2a">
+            <design-header>Cool white surface</design-header>
+            <design-card class="pulse light">
+                          <header class="pulse-top">
+                            <div class="brand">
+                              <div class="brand-mark"><span></span></div>
+                              Mam
+                            </div>
+                            <nav>
+                              <a class="on" href="#">Live</a>
+                              <a href="#">Browse</a>
+                              <a href="#">Library</a>
+                              <a href="#">Rooms</a>
+                            </nav>
+                            <div class="right">
+                              <div class="live-pill"><span class="dot"></span>12,418 listening now</div>
+                              <div class="avatar"></div>
+                            </div>
+                          </header>
+
+                          <div class="pulse-body">
+                            <div class="pulse-main">
+                              <div class="big-now">
+                                <div class="art art-5"></div>
+                                <div>
+                                  <div class="eyebrow">Most played in the last hour</div>
+                                  <h1>Harbour Lights</h1>
+                                  <div class="artist">Marlowe Vega · Night Signals</div>
+                                  <div class="wave">
+                                    <i class="done" style="--h:30%"></i><i class="done" style="--h:55%"></i><i class="done" style="--h:80%"></i><i class="done" style="--h:45%"></i><i class="done" style="--h:95%"></i><i class="done" style="--h:60%"></i><i class="done" style="--h:35%"></i><i class="done" style="--h:70%"></i><i class="done" style="--h:100%"></i><i class="done" style="--h:65%"></i><i class="done" style="--h:40%"></i><i class="done" style="--h:85%"></i><i class="done" style="--h:50%"></i><i class="done" style="--h:30%"></i><i class="done" style="--h:75%"></i><i class="done" style="--h:90%"></i><i class="done" style="--h:55%"></i><i class="done" style="--h:40%"></i><i class="done" style="--h:65%"></i><i class="done" style="--h:85%"></i><i style="--h:50%"></i><i style="--h:70%"></i><i style="--h:35%"></i><i style="--h:95%"></i><i style="--h:60%"></i><i style="--h:45%"></i><i style="--h:80%"></i><i style="--h:30%"></i><i style="--h:65%"></i><i style="--h:90%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:75%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:35%"></i><i style="--h:60%"></i><i style="--h:100%"></i><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:90%"></i><i style="--h:35%"></i><i style="--h:75%"></i><i style="--h:60%"></i><i style="--h:45%"></i><i style="--h:85%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:70%"></i><i style="--h:40%"></i><i style="--h:95%"></i><i style="--h:50%"></i><i style="--h:65%"></i><i style="--h:35%"></i>
+                                  </div>
+                                  <div class="meta">
+                                    <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+                                    <div class="listeners">
+                                      <div class="faces"><i></i><i></i><i></i><i></i></div>
+                                      <span><b class="hi">1,204</b> people are on this track</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div>
+                                <div class="trend-head"><h2>Climbing right now</h2><small>Updated 4s ago</small></div>
+                                <div class="trend" style="margin-top: 12px">
+                                  <div class="t"><div class="art art-1"></div><b>Tangerine</b><small>Soft Static</small><div class="delta">▲ 212% past hour</div></div>
+                                  <div class="t"><div class="art art-7"></div><b>Tidal</b><small>Kei Ando</small><div class="delta">▲ 140%</div></div>
+                                  <div class="t"><div class="art art-3"></div><b>Greenhouse</b><small>The Parlour</small><div class="delta">▲ 96%</div></div>
+                                  <div class="t"><div class="art art-2"></div><b>Blue Hours</b><small>Ilse Mørk</small><div class="delta">▲ 61%</div></div>
+                                  <div class="t"><div class="art art-4"></div><b>Sunburn</b><small>Caro &amp; Lena</small><div class="delta down">▼ 12%</div></div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <aside class="feed">
+                              <div class="feed-head">Activity<small>Friends · live</small></div>
+                              <div class="feed-list">
+                                <div class="ev new"><div class="who"></div><span><b>Nadia</b> started playing</span><div class="art art-1"></div><time>now</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Tomás</b> liked Tidal</span><div class="art art-7"></div><time>12s</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Priya</b> opened a room</span><div class="art art-5"></div><time>40s</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Elliot</b> added to Running</span><div class="art art-3"></div><time>1m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>June</b> started playing</span><div class="art art-2"></div><time>2m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Sam</b> liked Greenhouse</span><div class="art art-3"></div><time>3m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Mina</b> started playing</span><div class="art art-6"></div><time>5m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Ravi</b> shared Night Signals</span><div class="art art-5"></div><time>7m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Lena</b> started playing</span><div class="art art-4"></div><time>9m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Owen</b> liked Blue Hours</span><div class="art art-2"></div><time>12m</time></div>
+                              </div>
+                            </aside>
+                          </div>
+                        </design-card>
+            <design-note>
+              Neutral cool gray surface with pure white cards. Reads as a product UI
+              and sits closest to the daisyUI light theme already in
+              <code>app.css</code>.
+            </design-note>
+          </design-option>
+          <design-option marker="2b">
+            <design-header>Warm paper surface</design-header>
+            <design-card class="pulse light warm">
+                          <header class="pulse-top">
+                            <div class="brand">
+                              <div class="brand-mark"><span></span></div>
+                              Mam
+                            </div>
+                            <nav>
+                              <a class="on" href="#">Live</a>
+                              <a href="#">Browse</a>
+                              <a href="#">Library</a>
+                              <a href="#">Rooms</a>
+                            </nav>
+                            <div class="right">
+                              <div class="live-pill"><span class="dot"></span>12,418 listening now</div>
+                              <div class="avatar"></div>
+                            </div>
+                          </header>
+
+                          <div class="pulse-body">
+                            <div class="pulse-main">
+                              <div class="big-now">
+                                <div class="art art-5"></div>
+                                <div>
+                                  <div class="eyebrow">Most played in the last hour</div>
+                                  <h1>Harbour Lights</h1>
+                                  <div class="artist">Marlowe Vega · Night Signals</div>
+                                  <div class="wave">
+                                    <i class="done" style="--h:30%"></i><i class="done" style="--h:55%"></i><i class="done" style="--h:80%"></i><i class="done" style="--h:45%"></i><i class="done" style="--h:95%"></i><i class="done" style="--h:60%"></i><i class="done" style="--h:35%"></i><i class="done" style="--h:70%"></i><i class="done" style="--h:100%"></i><i class="done" style="--h:65%"></i><i class="done" style="--h:40%"></i><i class="done" style="--h:85%"></i><i class="done" style="--h:50%"></i><i class="done" style="--h:30%"></i><i class="done" style="--h:75%"></i><i class="done" style="--h:90%"></i><i class="done" style="--h:55%"></i><i class="done" style="--h:40%"></i><i class="done" style="--h:65%"></i><i class="done" style="--h:85%"></i><i style="--h:50%"></i><i style="--h:70%"></i><i style="--h:35%"></i><i style="--h:95%"></i><i style="--h:60%"></i><i style="--h:45%"></i><i style="--h:80%"></i><i style="--h:30%"></i><i style="--h:65%"></i><i style="--h:90%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:75%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:35%"></i><i style="--h:60%"></i><i style="--h:100%"></i><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:90%"></i><i style="--h:35%"></i><i style="--h:75%"></i><i style="--h:60%"></i><i style="--h:45%"></i><i style="--h:85%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:70%"></i><i style="--h:40%"></i><i style="--h:95%"></i><i style="--h:50%"></i><i style="--h:65%"></i><i style="--h:35%"></i>
+                                  </div>
+                                  <div class="meta">
+                                    <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+                                    <div class="listeners">
+                                      <div class="faces"><i></i><i></i><i></i><i></i></div>
+                                      <span><b class="hi">1,204</b> people are on this track</span>
+                                    </div>
+                                  </div>
+                                </div>
+                              </div>
+
+                              <div>
+                                <div class="trend-head"><h2>Climbing right now</h2><small>Updated 4s ago</small></div>
+                                <div class="trend" style="margin-top: 12px">
+                                  <div class="t"><div class="art art-1"></div><b>Tangerine</b><small>Soft Static</small><div class="delta">▲ 212% past hour</div></div>
+                                  <div class="t"><div class="art art-7"></div><b>Tidal</b><small>Kei Ando</small><div class="delta">▲ 140%</div></div>
+                                  <div class="t"><div class="art art-3"></div><b>Greenhouse</b><small>The Parlour</small><div class="delta">▲ 96%</div></div>
+                                  <div class="t"><div class="art art-2"></div><b>Blue Hours</b><small>Ilse Mørk</small><div class="delta">▲ 61%</div></div>
+                                  <div class="t"><div class="art art-4"></div><b>Sunburn</b><small>Caro &amp; Lena</small><div class="delta down">▼ 12%</div></div>
+                                </div>
+                              </div>
+                            </div>
+
+                            <aside class="feed">
+                              <div class="feed-head">Activity<small>Friends · live</small></div>
+                              <div class="feed-list">
+                                <div class="ev new"><div class="who"></div><span><b>Nadia</b> started playing</span><div class="art art-1"></div><time>now</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Tomás</b> liked Tidal</span><div class="art art-7"></div><time>12s</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Priya</b> opened a room</span><div class="art art-5"></div><time>40s</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Elliot</b> added to Running</span><div class="art art-3"></div><time>1m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>June</b> started playing</span><div class="art art-2"></div><time>2m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Sam</b> liked Greenhouse</span><div class="art art-3"></div><time>3m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Mina</b> started playing</span><div class="art art-6"></div><time>5m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Ravi</b> shared Night Signals</span><div class="art art-5"></div><time>7m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Lena</b> started playing</span><div class="art art-4"></div><time>9m</time></div>
+                                <div class="ev"><div class="who"></div><span><b>Owen</b> liked Blue Hours</span><div class="art art-2"></div><time>12m</time></div>
+                              </div>
+                            </aside>
+                          </div>
+                        </design-card>
+            <design-note>
+              Same light treatment on the warm off-white paper used by the
+              <design-link marker="1b"></design-link> landing page, so the signed-out
+              and signed-in experiences share one surface colour.
+            </design-note>
+          </design-option>
+        </design-options>
+      </design-round>
+
+      <design-round marker="1">
+        <design-header>Music streaming homepage — three directions</design-header>
+        <design-note>
+          All three build on the dark theme already defined in <code>app.css</code>
+          (indigo primary, violet accent, blue-gray base). The brand is a placeholder
+          wordmark "Mam" with a three-bar mark. Album art is CSS gradients only so the
+          canvas stays self-contained. Hover each option to see micro-interactions
+          (play buttons revealing, cards lifting, the equalizer and live pulse animating).
+        </design-note>
+        <design-options>
+          <!-- ================= 1a ================= -->
+          <design-option marker="1a">
+            <design-header>App shell — sidebar, hero, persistent player</design-header>
+            <design-card class="shell">
+              <aside class="shell-side">
+                <div class="brand">
+                  <div class="brand-mark"><span></span></div>
+                  Mam
+                </div>
+                <div class="nav">
+                  <a class="active" href="#">
+                    <svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+                    Home
+                  </a>
+                  <a href="#">
+                    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                    Search
+                  </a>
+                  <a href="#">
+                    <svg viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 6l6 14"/></svg>
+                    Your Library
+                  </a>
+                </div>
+                <div class="nav">
+                  <div class="nav-label">Playlists</div>
+                  <a href="#"><span class="pl"><span class="art art-2"></span>Late night focus</span></a>
+                  <a href="#"><span class="pl"><span class="art art-4"></span>Sunday morning</span></a>
+                  <a href="#"><span class="pl"><span class="art art-3"></span>Running 170 bpm</span></a>
+                  <a href="#"><span class="pl"><span class="art art-6"></span>Liked songs</span></a>
+                </div>
+              </aside>
+
+              <section class="shell-main">
+                <div class="prototype-viewport">
+                  <div class="topbar">
+                    <div class="search">
+                      <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+                      Search songs, artists, albums
+                    </div>
+                    <div class="avatar"></div>
+                  </div>
+
+                  <div class="hero">
+                    <div>
+                      <div class="eyebrow">Album of the week</div>
+                      <h1>Night Signals</h1>
+                      <p>Ten tracks of slow-burning synth and late-city atmosphere from Marlowe Vega. Out now.</p>
+                      <div class="actions">
+                        <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+                        <a class="btn-ghost" href="#">Add to library</a>
+                      </div>
+                    </div>
+                    <div class="art art-5"></div>
+                  </div>
+
+                  <div class="section">
+                    <div class="section-head"><h2>Made for you</h2><a href="#">Show all</a></div>
+                    <div class="row">
+                      <div class="card"><div class="art art-1"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Daily Mix 1</b><small>Bonobo, Four Tet, Jamie xx</small></div>
+                      <div class="card"><div class="art art-7"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Daily Mix 2</b><small>Big Thief, Adrianne Lenker</small></div>
+                      <div class="card"><div class="art art-4"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Discover Weekly</b><small>Your weekly mixtape</small></div>
+                      <div class="card"><div class="art art-3"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Release Radar</b><small>New from artists you follow</small></div>
+                      <div class="card"><div class="art art-6"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>On Repeat</b><small>Songs you can't stop playing</small></div>
+                      <div class="card"><div class="art art-8"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Time Capsule</b><small>Back to 2016</small></div>
+                    </div>
+                  </div>
+
+                  <div class="section" style="padding-bottom: 32px">
+                    <div class="section-head"><h2>Recently played</h2><a href="#">Show all</a></div>
+                    <div class="row">
+                      <div class="card"><div class="art art-2"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Blue Hours</b><small>Ilse Mørk</small></div>
+                      <div class="card"><div class="art art-5"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Night Signals</b><small>Marlowe Vega</small></div>
+                      <div class="card"><div class="art art-1"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Tangerine</b><small>Soft Static</small></div>
+                      <div class="card"><div class="art art-7"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Tidal</b><small>Kei Ando</small></div>
+                      <div class="card"><div class="art art-3"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Greenhouse</b><small>The Parlour</small></div>
+                      <div class="card"><div class="art art-4"></div><button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button><b>Sunburn</b><small>Caro &amp; Lena</small></div>
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              <footer class="player">
+                <div class="now">
+                  <div class="art art-5"></div>
+                  <div><b>Harbour Lights</b><small>Marlowe Vega · Night Signals</small></div>
+                </div>
+                <div class="controls">
+                  <div class="buttons">
+                    <svg viewBox="0 0 24 24"><path d="M17 4l4 4-4 4V9H9a4 4 0 0 0 0 8h2v2H9A6 6 0 0 1 9 7h8z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3 6 9-6v12z"/></svg>
+                    <button class="play-btn" aria-label="Pause"><svg viewBox="0 0 24 24" style="margin-left:0"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+                    <svg viewBox="0 0 24 24"><path d="M16 6h2v12h-2zm-1 6-9 6V6z"/></svg>
+                    <svg viewBox="0 0 24 24"><path d="M7 7h8V4l4 4-4 4V9H7zm10 10H9v3l-4-4 4-4v3h8z"/></svg>
+                  </div>
+                  <div class="bar"><span>1:24</span><div class="track"></div><span>3:41</span></div>
+                </div>
+                <div class="extras">
+                  <svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h6"/></svg>
+                  <svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 0 1 0 6"/></svg>
+                  <div class="track"></div>
+                </div>
+              </footer>
+            </design-card>
+
+            <design-card class="mobile">
+              <div class="prototype-viewport">
+                <div class="greet">
+                  <div><h1>Good evening</h1><small>Thursday · 4 new releases</small></div>
+                  <div class="avatar"></div>
+                </div>
+                <div class="chips"><span class="chip on">All</span><span class="chip">Music</span><span class="chip">Podcasts</span></div>
+                <div class="quick">
+                  <a href="#"><span class="art art-6"></span>Liked songs</a>
+                  <a href="#"><span class="art art-2"></span>Late night focus</a>
+                  <a href="#"><span class="art art-5"></span>Night Signals</a>
+                  <a href="#"><span class="art art-4"></span>Sunday morning</a>
+                </div>
+                <h2>Made for you</h2>
+                <div class="scroller">
+                  <div class="item"><div class="art art-1"></div><b>Daily Mix 1</b><small>Bonobo, Four Tet</small></div>
+                  <div class="item"><div class="art art-7"></div><b>Daily Mix 2</b><small>Big Thief</small></div>
+                  <div class="item"><div class="art art-3"></div><b>Release Radar</b><small>New this week</small></div>
+                </div>
+                <h2>Recently played</h2>
+                <div class="scroller">
+                  <div class="item"><div class="art art-2"></div><b>Blue Hours</b><small>Ilse Mørk</small></div>
+                  <div class="item"><div class="art art-8"></div><b>Time Capsule</b><small>2016</small></div>
+                  <div class="item"><div class="art art-4"></div><b>Sunburn</b><small>Caro &amp; Lena</small></div>
+                </div>
+              </div>
+              <div class="mini">
+                <div class="art art-5"></div>
+                <div><b>Harbour Lights</b><small>Marlowe Vega</small></div>
+                <button class="play-btn" aria-label="Pause"><svg viewBox="0 0 24 24" style="margin-left:0"><path d="M7 5h4v14H7zm6 0h4v14h-4z"/></svg></button>
+              </div>
+              <div class="tabbar">
+                <div class="on"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</div>
+                <div><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Search</div>
+                <div><svg viewBox="0 0 24 24"><path d="M4 4v16M9 4v16M14 6l6 14"/></svg>Library</div>
+                <div><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>Profile</div>
+              </div>
+            </design-card>
+
+            <design-note>
+              The familiar streaming layout: left nav with playlists, a featured hero,
+              horizontal shelves, and a persistent player pinned to the bottom. Maps
+              cleanly to a LiveView root layout with a player component that survives
+              navigation. Lowest risk, most recognizable. The mobile card shows the same
+              content in a tab-bar layout with a mini player.
+            </design-note>
+          </design-option>
+
+          <!-- ================= 1b ================= -->
+          <design-option marker="1b">
+            <design-header>Editorial landing — light, serif, signed-out</design-header>
+            <design-card class="landing">
+              <div class="prototype-viewport">
+                <header>
+                  <div class="brand">
+                    <div class="brand-mark"><span></span></div>
+                    Mam
+                  </div>
+                  <nav>
+                    <a href="#">Browse</a>
+                    <a href="#">Charts</a>
+                    <a href="#">For artists</a>
+                    <a href="#">Pricing</a>
+                  </nav>
+                  <div class="auth">
+                    <a class="btn-text" href="#">Log in</a>
+                    <a class="btn-dark" href="#">Start listening</a>
+                  </div>
+                </header>
+
+                <section class="landing-hero">
+                  <div>
+                    <h1>Music that<br />finds <em>you</em>.</h1>
+                    <p>Eighty million songs, curated by people who actually listen. No ads between tracks, ever. Your first month is on us.</p>
+                    <div class="cta">
+                      <a class="btn-dark" href="#">Start listening free</a>
+                      <small>No card required · cancel anytime</small>
+                    </div>
+                  </div>
+                  <div class="collage">
+                    <div class="art art-1 a1"></div>
+                    <div class="art art-2 a2"></div>
+                    <div class="art art-5 a3"></div>
+                    <div class="art art-3 a4"></div>
+                    <div class="art art-4 a5"></div>
+                    <div class="float-card">
+                      <div class="art art-5"></div>
+                      <div><b>Harbour Lights</b><small>Marlowe Vega</small></div>
+                      <div class="eq"><i></i><i></i><i></i><i></i></div>
+                    </div>
+                  </div>
+                </section>
+
+                <footer class="landing-foot">
+                  <div class="stat"><b>80M+</b><small>songs and growing</small></div>
+                  <div class="stat"><b>Lossless</b><small>on every plan</small></div>
+                  <div class="stat"><b>Zero ads</b><small>between tracks</small></div>
+                  <div class="stat"><b>Listen together</b><small>live rooms with friends</small></div>
+                </footer>
+              </div>
+            </design-card>
+            <design-note>
+              A marketing-first homepage for visitors who are not signed in. Serif display
+              type and a warm off-white background set it apart from the usual black
+              streaming UI. The collage lifts on hover and the floating "now playing"
+              card has a live equalizer. Pair with <design-link marker="1a"></design-link>
+              or <design-link marker="1c"></design-link> as the signed-in experience.
+            </design-note>
+          </design-option>
+
+          <!-- ================= 1c ================= -->
+          <design-option marker="1c">
+            <design-header>Live pulse — what everyone is playing right now</design-header>
+            <design-card class="pulse">
+              <header class="pulse-top">
+                <div class="brand">
+                  <div class="brand-mark"><span></span></div>
+                  Mam
+                </div>
+                <nav>
+                  <a class="on" href="#">Live</a>
+                  <a href="#">Browse</a>
+                  <a href="#">Library</a>
+                  <a href="#">Rooms</a>
+                </nav>
+                <div class="right">
+                  <div class="live-pill"><span class="dot"></span>12,418 listening now</div>
+                  <div class="avatar"></div>
+                </div>
+              </header>
+
+              <div class="pulse-body">
+                <div class="pulse-main">
+                  <div class="big-now">
+                    <div class="art art-5"></div>
+                    <div>
+                      <div class="eyebrow">Most played in the last hour</div>
+                      <h1>Harbour Lights</h1>
+                      <div class="artist">Marlowe Vega · Night Signals</div>
+                      <div class="wave">
+                        <i class="done" style="--h:30%"></i><i class="done" style="--h:55%"></i><i class="done" style="--h:80%"></i><i class="done" style="--h:45%"></i><i class="done" style="--h:95%"></i><i class="done" style="--h:60%"></i><i class="done" style="--h:35%"></i><i class="done" style="--h:70%"></i><i class="done" style="--h:100%"></i><i class="done" style="--h:65%"></i><i class="done" style="--h:40%"></i><i class="done" style="--h:85%"></i><i class="done" style="--h:50%"></i><i class="done" style="--h:30%"></i><i class="done" style="--h:75%"></i><i class="done" style="--h:90%"></i><i class="done" style="--h:55%"></i><i class="done" style="--h:40%"></i><i class="done" style="--h:65%"></i><i class="done" style="--h:85%"></i><i style="--h:50%"></i><i style="--h:70%"></i><i style="--h:35%"></i><i style="--h:95%"></i><i style="--h:60%"></i><i style="--h:45%"></i><i style="--h:80%"></i><i style="--h:30%"></i><i style="--h:65%"></i><i style="--h:90%"></i><i style="--h:55%"></i><i style="--h:40%"></i><i style="--h:75%"></i><i style="--h:50%"></i><i style="--h:85%"></i><i style="--h:35%"></i><i style="--h:60%"></i><i style="--h:100%"></i><i style="--h:45%"></i><i style="--h:70%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:80%"></i><i style="--h:40%"></i><i style="--h:65%"></i><i style="--h:50%"></i><i style="--h:90%"></i><i style="--h:35%"></i><i style="--h:75%"></i><i style="--h:60%"></i><i style="--h:45%"></i><i style="--h:85%"></i><i style="--h:30%"></i><i style="--h:55%"></i><i style="--h:70%"></i><i style="--h:40%"></i><i style="--h:95%"></i><i style="--h:50%"></i><i style="--h:65%"></i><i style="--h:35%"></i>
+                      </div>
+                      <div class="meta">
+                        <button class="play-btn" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></button>
+                        <div class="listeners">
+                          <div class="faces"><i></i><i></i><i></i><i></i></div>
+                          <span><b class="hi">1,204</b> people are on this track</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div class="trend-head"><h2>Climbing right now</h2><small>Updated 4s ago</small></div>
+                    <div class="trend" style="margin-top: 12px">
+                      <div class="t"><div class="art art-1"></div><b>Tangerine</b><small>Soft Static</small><div class="delta">▲ 212% past hour</div></div>
+                      <div class="t"><div class="art art-7"></div><b>Tidal</b><small>Kei Ando</small><div class="delta">▲ 140%</div></div>
+                      <div class="t"><div class="art art-3"></div><b>Greenhouse</b><small>The Parlour</small><div class="delta">▲ 96%</div></div>
+                      <div class="t"><div class="art art-2"></div><b>Blue Hours</b><small>Ilse Mørk</small><div class="delta">▲ 61%</div></div>
+                      <div class="t"><div class="art art-4"></div><b>Sunburn</b><small>Caro &amp; Lena</small><div class="delta down">▼ 12%</div></div>
+                    </div>
+                  </div>
+                </div>
+
+                <aside class="feed">
+                  <div class="feed-head">Activity<small>Friends · live</small></div>
+                  <div class="feed-list">
+                    <div class="ev new"><div class="who"></div><span><b>Nadia</b> started playing</span><div class="art art-1"></div><time>now</time></div>
+                    <div class="ev"><div class="who"></div><span><b>Tomás</b> liked Tidal</span><div class="art art-7"></div><time>12s</time></div>
+                    <div class="ev"><div class="who"></div><span><b>Priya</b> opened a room</span><div class="art art-5"></div><time>40s</time></div>
+                    <div class="ev"><div class="who"></div><span><b>Elliot</b> added to Running</span><div class="art art-3"></div><time>1m</time></div>
+                    <div class="ev"><div class="who"></div><span><b>June</b> started playing</span><div class="art art-2"></div><time>2m</time></div>
+                    <div class="ev"><div class="who"></div><span><b>Sam</b> liked Greenhouse</span><div class="art art-3"></div><time>3m</time></div>
+                    <div class="ev"><div class="who"></div><span><b>Mina</b> started playing</span><div class="art art-6"></div><time>5m</time></div>
+                    <div class="ev"><div class="who"></div><span><b>Ravi</b> shared Night Signals</span><div class="art art-5"></div><time>7m</time></div>
+                    <div class="ev"><div class="who"></div><span><b>Lena</b> started playing</span><div class="art art-4"></div><time>9m</time></div>
+                    <div class="ev"><div class="who"></div><span><b>Owen</b> liked Blue Hours</span><div class="art art-2"></div><time>12m</time></div>
+                  </div>
+                </aside>
+              </div>
+            </design-card>
+            <design-note>
+              Built around what Phoenix does best: live data. A global listener count,
+              the most-played track of the hour, a trending shelf with momentum deltas,
+              and a friends activity feed, all of which map to PubSub topics and
+              LiveView streams. More ambitious and more distinctive than
+              <design-link marker="1a"></design-link>, but it needs real-time plumbing
+              from day one to feel alive.
+            </design-note>
+          </design-option>
+        </design-options>
+      </design-round>
+    </design-document>
+  </body>
+</html>

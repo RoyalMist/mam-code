@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap");
 /* See the Tailwind configuration guide for advanced usage
    https://tailwindcss.com/docs/configuration */
 
@@ -93,6 +94,41 @@
   --border: 1.5px;
   --depth: 1;
   --noise: 0;
+}
+
+/* Landing page tokens: warm paper palette, serif display face, and the
+   equalizer animation used by the "now playing" card on the homepage. */
+@theme {
+  --color-paper: #faf9f6;
+  --color-ink: #17161a;
+  --color-ink-muted: #6f6c75;
+  --color-brand: oklch(58% 0.233 277.12);
+  --font-display: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --animate-eq: eq 900ms ease-in-out infinite alternate;
+
+  @keyframes eq {
+    from {
+      transform: scaleY(0.3);
+    }
+    to {
+      transform: scaleY(1);
+    }
+  }
+}
+
+/* Album art placeholder: a gradient tile with a soft highlight and shadow,
+   so the landing page needs no image assets. */
+.art {
+  position: relative;
+  overflow: hidden;
+}
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 30% 20%, rgb(255 255 255 / 0.25), transparent 50%),
+    radial-gradient(circle at 80% 90%, rgb(0 0 0 / 0.35), transparent 50%);
 }
 
 /* Add variants based on LiveView classes */
