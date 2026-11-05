@@ -11,21 +11,13 @@ PORT = "4000"
 [vars]
 image = 'mam-code:latest'
 
-[tasks."agentic:init"]
-description = "Initialize agentic coding"
+[tasks."agentic:setup"]
+description = "Setup agentic coding"
 run = '''
 trail init --agents claude && \
 skills add https://github.com/oliver-kriska/claude-elixir-phoenix -y -s '*' -a claude-code && \
 skills add pbakaus/impeccable -y -s '*' -a claude-code
 '''
-
-[tasks."agentic:update"]
-description = "Update agentic coding"
-run = "skills update --y"
-
-[tasks."deps:upgrade"]
-description = "Upgrade dependencies"
-run = "mix igniter.upgrade --all"
 
 [tasks."dev:build"]
 description = "Fetch and compile project"
@@ -65,3 +57,7 @@ run = '''
   --fail-on high \
   --only-fixed
 '''
+
+[tasks.update]
+description = "Update dependencies"
+run = "skills update -y && mix igniter.upgrade --all"
