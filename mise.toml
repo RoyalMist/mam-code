@@ -45,7 +45,7 @@ run = "MIX_ENV=prod mix do assets.setup + compile + assets.deploy + release --ov
 
 [tasks."dev:server"]
 description = "Start the server"
-run = "mix phx.server"
+run = "mix deps.get && mix phx.server"
 
 [tasks."docker:build"]
 description = "Build Docker image (Usage: mise run docker:build [image])"
