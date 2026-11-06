@@ -2,7 +2,7 @@
 elixir = "1.20.5"
 erlang = "29.1.2"
 grype = "0.121.2"
-"npm:@trailhq/trail-code" = "0.28.1"
+"npm:@trailhq/trail-code" = "0.29.0"
 "npm:skills" = "1.7.6"
 
 [env]
