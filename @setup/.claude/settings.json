@@ -1,4 +1,4 @@
-{
+ {
   "permissions": {
     "deny": [
       "AskUserQuestion",
@@ -15,6 +15,7 @@
       "ScheduleWakeup"
     ]
   },
+  "autoUpdatesChannel": "stable",
   "disableClaudeAiConnectors": true,
   "disableBundledSkills": true,
   "disableArtifact": true,
