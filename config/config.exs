@@ -1,10 +1,3 @@
-# This file is responsible for configuring your application
-# and its dependencies with the aid of the Config module.
-#
-# This configuration file is loaded before any dependency and
-# is restricted to this project.
-
-# General application configuration
 import Config
 
 config :cinder, default_theme: "daisy_ui"
@@ -27,11 +20,6 @@ config :ash_json_api,
   show_public_calculations_when_loaded?: false,
   authorize_update_destroy_with_error?: true
 
-# These enable behaviors that will become the default in the next major
-# version of Ash. Setting them now opts your application into the new
-# behavior and ensures a seamless upgrade. See the backwards compatibility
-# guide for an explanation of each setting:
-# https://hexdocs.pm/ash/backwards-compatibility-config.html
 config :ash,
   allow_forbidden_field_for_relationships_by_default: true,
   include_embedded_source_by_default?: false,
@@ -94,16 +82,13 @@ config :mam_code,
   generators: [timestamp_type: :utc_datetime],
   ash_domains: [MamCode.Accounts]
 
-# Magic-link tokens travel in params and paths; keep them out of logs.
 config :phoenix, :filter_parameters, ["password", "token", "secret"]
 
-# Per-bucket limits for magic-link requests: {limit, window_ms}.
 config :mam_code, :magic_link_rate_limits,
   ip: {10, :timer.minutes(1)},
   global: {300, :timer.minutes(1)},
   email: {3, :timer.minutes(10)}
 
-# Configure the endpoint
 config :mam_code, MamCodeWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
@@ -114,24 +99,13 @@ config :mam_code, MamCodeWeb.Endpoint,
   pubsub_server: MamCode.PubSub,
   live_view: [signing_salt: "d1+upCAW"]
 
-# Configure LiveView
 config :phoenix_live_view,
-  # the attribute set on all root tags. Used for Phoenix.LiveView.ColocatedCSS.
   root_tag_attribute: "phx-r"
 
-# Configure the mailer
-#
-# By default it uses the "Local" adapter which stores the emails
-# locally. You can see the emails in your browser, at "/dev/mailbox".
-#
-# For production it's recommended to configure a different adapter
-# at the `config/runtime.exs`.
 config :mam_code, MamCode.Mailer, adapter: Swoosh.Adapters.Local
 
-# Sender used for outgoing transactional emails (e.g. magic links)
 config :mam_code, :mailer_from, {"noreply", "noreply@example.com"}
 
-# Configure esbuild (the version is required)
 config :esbuild,
   version: "0.28.2",
   mam_code: [
@@ -141,7 +115,6 @@ config :esbuild,
     env: %{"NODE_PATH" => [Path.expand("../deps", __DIR__), Mix.Project.build_path()]}
   ]
 
-# Configure tailwind (the version is required)
 config :tailwind,
   version: "4.3.5",
   mam_code: [
@@ -153,14 +126,10 @@ config :tailwind,
     env: %{"NODE_PATH" => [Path.expand("../deps", __DIR__), Mix.Project.build_path()]}
   ]
 
-# Configure Elixir's Logger
 config :logger, :default_formatter,
   format: "$time $metadata[$level] $message\n",
   metadata: [:request_id]
 
-# Use Jason for JSON parsing in Phoenix
 config :phoenix, :json_library, Jason
 
-# Import environment specific config. This must remain at the bottom
-# of this file so it overrides the configuration defined above.
 import_config "#{config_env()}.exs"
