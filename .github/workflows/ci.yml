@@ -10,45 +10,79 @@ permissions:
   contents: read
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.ref_name }}
-  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+  cancel-in-progress: true
 env:
   SHELL: /bin/bash
   GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   MISE_DISABLE_TOOLS: "npm:@trailhq/trail-code,npm:skills"
-  HEX_IGNORE_ADVISORIES: "CVE-2026-117656"
 jobs:
   tools:
     name: TOOLS
     runs-on: ubuntu-26.04
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+      - name: Set up mise tools
+        uses: jdx/mise-action@v5
+  warmup:
+    name: WARMUP
+    needs: [tools]
+    runs-on: ubuntu-26.04
+    env:
+      MIX_ENV: test
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+      - name: Set up mise tools
+        uses: jdx/mise-action@v5
+      - name: Restore Elixir caches and fetch dependencies
+        uses: ./.github/actions/elixir-cache
+        with:
+          mix-env: ${{ env.MIX_ENV }}
+      - name: Compile test environment
+        run: mix compile
   lint:
     name: LINT
     needs: [tools]
     runs-on: ubuntu-26.04
     env:
       MIX_ENV: dev
+      HEX_IGNORE_ADVISORIES: "CVE-2026-117656"
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5
-      - uses: ./.github/actions/elixir-cache
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+      - name: Set up mise tools
+        uses: jdx/mise-action@v5
+      - name: Restore Elixir caches and fetch dependencies
+        uses: ./.github/actions/elixir-cache
         with:
           mix-env: ${{ env.MIX_ENV }}
-      - run: mix hex.audit
+      - name: Audit Hex dependencies
+        run: mix hex.audit
         continue-on-error: ${{ github.ref != 'refs/heads/main' }}
-      - run: mix deps.audit
-      - run: mix deps.unlock --check-unused
-      - run: mix compile --warnings-as-errors
-      - run: mix format --dry-run --check-formatted
-      - run: mix credo
-      - run: mix ash.codegen --check
+      - name: Audit dependency advisories
+        run: mix deps.audit
+      - name: Check for unused dependency locks
+        run: mix deps.unlock --check-unused
+      - name: Compile with warnings as errors
+        run: mix compile --warnings-as-errors
+      - name: Check Elixir formatting
+        run: mix format --dry-run --check-formatted
+      - name: Run Credo
+        run: mix credo
+      - name: Check Ash code generation
+        run: mix ash.codegen --check
   test:
-    name: TEST
-    needs: [tools]
+    name: TEST (${{ matrix.partition }}/4)
+    needs: [warmup]
     runs-on: ubuntu-26.04
+    strategy:
+      matrix:
+        partition: [1, 2, 3, 4]
     env:
       MIX_ENV: test
+      MIX_TEST_PARTITION: ${{ matrix.partition }}
+      OBSCURA_ALLOW_PRIVATE_NETWORK: "1"
     services:
       postgres:
         image: postgis/postgis:18-3.6-alpine
@@ -62,43 +96,107 @@ jobs:
         ports:
           - 5432:5432
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5
-      - uses: ./.github/actions/elixir-cache
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+      - name: Set up mise tools
+        uses: jdx/mise-action@v5
+      - name: Restore Elixir caches and fetch dependencies
+        uses: ./.github/actions/elixir-cache
         with:
           mix-env: ${{ env.MIX_ENV }}
-      - run: mix test --max-failures=1 --color
+      - name: Run test partition
+        run: mix test --partitions 4 --max-failures=1 --color
   build:
     name: BUILD
-    needs: [tools]
+    needs: [lint, test]
     runs-on: ubuntu-26.04
+    permissions:
+      contents: read
+      packages: write
     env:
       MIX_ENV: prod
+      SCAN_IMAGE: bazzile:ci
     steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5
-      - uses: ./.github/actions/elixir-cache
+      - name: Check out repository
+        uses: actions/checkout@v7.0.1
+      - name: Set up mise tools
+        uses: jdx/mise-action@v5
+      - name: Restore Elixir caches and fetch dependencies
+        uses: ./.github/actions/elixir-cache
         with:
           mix-env: ${{ env.MIX_ENV }}
           deps-get-args: "--only prod"
-      - run: rm -rf _build/prod/rel
-      - run: mix do assets.setup + compile + assets.deploy + release --overwrite
-      - uses: docker/setup-buildx-action@v4
-      - run: mise run docker:build
-      - run: mise run vulns
-  deploy:
-    name: DEPLOY
-    needs: [lint, test, build]
-    if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') }}
-    runs-on: ubuntu-26.04
-    env:
-      MIX_ENV: prod
-    steps:
-      - uses: actions/checkout@v7.0.1
-      - uses: jdx/mise-action@v5
-      - uses: ./.github/actions/elixir-cache
+      - name: Remove previous release output
+        run: rm -rf _build/prod/rel
+      - name: Build production release and assets
+        run: mix do assets.setup + compile + assets.deploy + release --overwrite
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v4
+        id: buildx
+      - name: Generate container image metadata
+        uses: docker/metadata-action@v6
+        if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') }}
+        id: meta
         with:
-          mix-env: ${{ env.MIX_ENV }}
-          deps-get-args: "--only prod"
-      - run: rm -rf _build/prod/rel
-      - run: mix do assets.setup + compile + assets.deploy + release --overwrite
+          images: ghcr.io/${{ github.repository }}
+          tags: |
+            type=ref,event=tag
+            type=sha,format=long,enable=${{ !startsWith(github.ref, 'refs/tags/') }}
+            type=ref,event=branch
+      - name: Log in to GitHub Container Registry
+        uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - name: Set apt snapshot date
+        id: apt
+        run: printf 'date=%s\n' "$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Build and load image for scanning
+        uses: docker/build-push-action@v7
+        env:
+          DOCKER_BUILD_RECORD_UPLOAD: "false"
+        with:
+          builder: ${{ steps.buildx.outputs.name }}
+          context: .
+          # The publish step must pass the same build args, or it would ship layers Grype never scanned.
+          build-args: APT_SNAPSHOT=${{ steps.apt.outputs.date }}
+          cache-from: type=registry,ref=ghcr.io/${{ github.repository }}:buildcache
+          outputs: type=docker${{ github.event_name == 'pull_request' && ',compression=uncompressed' || '' }}
+          tags: ${{ env.SCAN_IMAGE }}
+          labels: ${{ steps.meta.outputs.labels }}
+      - name: Identify Grype database snapshot
+        id: grype-db
+        shell: bash
+        run: |
+          printf 'GRYPE_DB_CACHE_DIR=%s/grype-db\n' "$RUNNER_TEMP" >> "$GITHUB_ENV"
+          version=$(grype version -o json | jq -er '.version')
+          if built=$(grype db list -o json | jq -er 'map(select(.status == "active")) | max_by(.built).built'); then
+            printf 'key=grype-db-%s-%s-%s-%s\n' "$RUNNER_OS" "$RUNNER_ARCH" "$version" "$built" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Restore Grype database
+        id: grype-cache
+        if: steps.grype-db.outputs.key != ''
+        uses: actions/cache/restore@v6
+        with:
+          path: ${{ env.GRYPE_DB_CACHE_DIR }}
+          key: ${{ steps.grype-db.outputs.key }}
+      - name: Scan container image with Grype
+        run: mise run vulns "$SCAN_IMAGE"
+      - name: Save Grype database on main
+        if: github.ref == 'refs/heads/main' && steps.grype-db.outputs.key != '' && steps.grype-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: ${{ env.GRYPE_DB_CACHE_DIR }}
+          key: ${{ steps.grype-db.outputs.key }}
+      - name: Publish container image
+        uses: docker/build-push-action@v7
+        if: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/') }}
+        with:
+          builder: ${{ steps.buildx.outputs.name }}
+          context: .
+          build-args: APT_SNAPSHOT=${{ steps.apt.outputs.date }}
+          cache-to: type=registry,ref=ghcr.io/${{ github.repository }}:buildcache,mode=min,image-manifest=true
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
