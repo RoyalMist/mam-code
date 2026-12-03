@@ -31,6 +31,7 @@ run = "mix gettext.extract --merge"
 [tasks."dev:rebuild"]
 description = "Reset and recompile project"
 run = "rm -rf erl_crash.dump deps _build && mix setup && mix test"
+run_windows = "del /q erl_crash.dump 2>nul & rmdir /s /q deps _build 2>nul & mix setup && mix test"
 
 [tasks."dev:release"]
 description = "Build a release"
