@@ -1,5 +1,6 @@
 [settings]
 lockfile = true
+erlang.precompiled_os = "ubuntu-26.04"
 
 [tools]
 elixir = "1.20.5"
