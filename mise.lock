@@ -171,7 +171,7 @@ backend = "npm:@trailhq/trail-code"
 specifiers = ["0.30.5"]
 
 [[tools."npm:skills"]]
-version = "1.10.0"
-aube = { path = ".mise/locks/npm-skills/1.10.0", digest = "sha256:e016e2b95e97cfa50cc4acb418faca71ccf8764fce60d6295541132208c73549" }
+version = "1.10.1"
+aube = { path = ".mise/locks/npm-skills/1.10.1", digest = "sha256:ba1c271c03579543a79a5f4fe306496018ea6b198ac9827d11584331f124c272" }
 backend = "npm:skills"
-specifiers = ["1.10.0"]
+specifiers = ["1.10.1"]
