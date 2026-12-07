@@ -1,8 +1,8 @@
 {
   "skills": {
     "analyze": {
-      "commit": "e8c9af680510353320311e2b72f4a24da470365e",
-      "computedHash": "82fa140fe3ce784f8b5976f0f692c81cae580bfde5a56c3cfe8770d3c2c7041f",
+      "commit": "3f18d6e99b585fe48ec7cfc68cacdbec50ecce5f",
+      "computedHash": "289231c57ca1d7d45391eb6cd3fac800ba65d697894bff113eea772b10ff6bf1",
       "skillPath": "plugins/rewrite/skills/analyze/SKILL.md",
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github"
@@ -127,8 +127,8 @@
       "sourceType": "github"
     },
     "deps-audit": {
-      "commit": "e8c9af680510353320311e2b72f4a24da470365e",
-      "computedHash": "bc02384d5c56a818e815970a25add7985307ac2bd419e640e9adc14b11a6aadb",
+      "commit": "3f18d6e99b585fe48ec7cfc68cacdbec50ecce5f",
+      "computedHash": "5215ca6482f000ec23fbe7d1aa45306dc26a8824d2e2c970ea9298b089f1de19",
       "skillPath": "plugins/elixir-phoenix/skills/deps-audit/SKILL.md",
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github"
@@ -484,8 +484,8 @@
       "sourceType": "github"
     },
     "watch-pr": {
-      "commit": "e8c9af680510353320311e2b72f4a24da470365e",
-      "computedHash": "a5beeb9ec2bc2df4119aec58a0204298c2adbe9c59d09f1cbfb12f2889d66d5a",
+      "commit": "3f18d6e99b585fe48ec7cfc68cacdbec50ecce5f",
+      "computedHash": "ce523aa16c1d346e0ada94c027b7077b31fc0513b8dc2bea0405049b1ed4d415",
       "skillPath": "plugins/elixir-phoenix/skills/watch-pr/SKILL.md",
       "source": "oliver-kriska/claude-elixir-phoenix",
       "sourceType": "github"
