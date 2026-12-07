@@ -1,4 +1,15 @@
 {
+  "terminal": {
+    "shell": {
+      "with_arguments": {
+        "program": "C:\\Windows\\System32\\cmd.exe",
+        "args": [
+          "/k",
+          "C:\\PROGRA~2\\MICROS~4\\2022\\BUILDT~1\\VC\\AUXILI~1\\Build\\vcvars64.bat",
+        ],
+      },
+    },
+  },
   "agent": {
     "auto_compact": {
       "threshold": "90%",
@@ -14,8 +25,8 @@
       },
     ],
     "inline_assistant_model": {
-      "model": "gpt-6-luna",
-      "provider": "openai-subscribed",
+      "model": "gpt-6.1-sol",
+      "provider": "zed.dev",
     },
     "sandbox_permissions": {
       "allow_unsandboxed": true,
