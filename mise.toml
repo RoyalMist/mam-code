@@ -4,7 +4,7 @@ erlang.precompiled_os = "ubuntu-26.04"
 
 [tools]
 elixir = "1.20.5"
-erlang = "29.2"
+erlang = "29.2.1"
 grype = "0.124.0"
 node = "26.15.1"
 "npm:@trailhq/trail-code" = "0.31.0"

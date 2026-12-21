@@ -36,52 +36,52 @@ checksum = "sha256:d059cfde1f16618d4c651f02dc5c5387f0b8c66e088489849660688ff315e
 url = "https://builds.hex.pm/builds/elixir/v1.20.5.zip"
 
 [[tools.erlang]]
-version = "29.2"
+version = "29.2.1"
 backend = "core:erlang"
-specifiers = ["29.2"]
+specifiers = ["29.2.1"]
 
 [tools.erlang.options]
 precompiled_os = "ubuntu-26.04"
 
 [tools.erlang."platforms.linux-arm64"]
-checksum = "sha256:d68592129f2782f93fe99cec5a8c2577bd972251380423c4f295f6029949b7f8"
-url = "https://builds.hex.pm/builds/otp/arm64/ubuntu-26.04/OTP-29.2.tar.gz"
+checksum = "sha256:b5969cd7297f752c0d2686d1de043d5eccc1627733611e1feaf35d2e5aa3e71e"
+url = "https://builds.hex.pm/builds/otp/arm64/ubuntu-26.04/OTP-29.2.1.tar.gz"
 
 [tools.erlang."platforms.linux-x64"]
-checksum = "sha256:520a060a765e20a846bca867c263fc1c0474914deb1bf64f905a264bf333d9b9"
-url = "https://builds.hex.pm/builds/otp/amd64/ubuntu-26.04/OTP-29.2.tar.gz"
+checksum = "sha256:bae13add6a62ba779bbe88f51301186b6a22f5158b16cd874fe3e420eaf2d81c"
+url = "https://builds.hex.pm/builds/otp/amd64/ubuntu-26.04/OTP-29.2.1.tar.gz"
 
 [[tools.erlang]]
-version = "29.2"
+version = "29.2.1"
 backend = "core:erlang"
-specifiers = ["29.2"]
+specifiers = ["29.2.1"]
 
 [tools.erlang."platforms.linux-arm64-musl"]
-checksum = "sha256:b5d2a40c3503c0f2e930e69eb349b50cdf6a52dbcbc56c7efc8c0942dd27d0b1"
-url = "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_src_29.2.tar.gz"
-url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855229613"
+checksum = "sha256:f0e009b4279f0ec8c1071b470e83203ffe510ba48ac978f1f5ab394552b72491"
+url = "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_src_29.2.1.tar.gz"
+url_api = "https://api.github.com/repos/erlang/otp/releases/assets/915112502"
 install = "source"
 
 [tools.erlang."platforms.linux-x64-musl"]
-checksum = "sha256:b5d2a40c3503c0f2e930e69eb349b50cdf6a52dbcbc56c7efc8c0942dd27d0b1"
-url = "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_src_29.2.tar.gz"
-url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855229613"
+checksum = "sha256:f0e009b4279f0ec8c1071b470e83203ffe510ba48ac978f1f5ab394552b72491"
+url = "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_src_29.2.1.tar.gz"
+url_api = "https://api.github.com/repos/erlang/otp/releases/assets/915112502"
 install = "source"
 
 [tools.erlang."platforms.macos-arm64"]
-checksum = "sha256:f9fce77979a54aac1e0a8a7b95c1fa4c2d2e54b4151901dec811b5998384efbb"
-url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.2/otp-aarch64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/855122881"
+checksum = "sha256:2b72de90a233f581f3abd9da0d2e3688b4adcbd43933a49cf6c129b8c7212c9e"
+url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.2.1/otp-aarch64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/914978156"
 
 [tools.erlang."platforms.macos-x64"]
-checksum = "sha256:9c2eb443a401e644b14d99d61af9bf3b41fb7807876c9a66d4954c32ff9f993d"
-url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.2/otp-x86_64-apple-darwin.tar.gz"
-url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/855152142"
+checksum = "sha256:f81a3ccb6afe48dc595bc58943ad0a3160d7fd88dbe1a6f37fcd5fce5011cef2"
+url = "https://github.com/erlef/otp_builds/releases/download/OTP-29.2.1/otp-x86_64-apple-darwin.tar.gz"
+url_api = "https://api.github.com/repos/erlef/otp_builds/releases/assets/915008603"
 
 [tools.erlang."platforms.windows-x64"]
-checksum = "sha256:828c45b311888da7dc51bec2ec0054e5e391eaaa119a5a9dc53a769bc977a8b9"
-url = "https://github.com/erlang/otp/releases/download/OTP-29.2/otp_win64_29.2.zip"
-url_api = "https://api.github.com/repos/erlang/otp/releases/assets/855913212"
+checksum = "sha256:de29ffc872567d271d1ef94a8d174dbfcd63e44700540e3130571ced09eabb8f"
+url = "https://github.com/erlang/otp/releases/download/OTP-29.2.1/otp_win64_29.2.1.zip"
+url_api = "https://api.github.com/repos/erlang/otp/releases/assets/915697158"
 
 [[tools.grype]]
 version = "0.124.0"
