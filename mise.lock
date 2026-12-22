@@ -171,10 +171,10 @@ backend = "npm:@trailhq/trail-code"
 specifiers = ["0.31.0"]
 
 [[tools."npm:skills"]]
-version = "1.12.1"
-aube = { path = ".mise/locks/npm-skills/1.12.1", digest = "sha256:826c967b465c7870a67fd10a2e74495d9baca6ff1bfb7b59c954fe2a11f134a9" }
+version = "1.12.2"
+aube = { path = ".mise/locks/npm-skills/1.12.2", digest = "sha256:2352434f422efaa43df1bff1bacfa51b1136d7c52b8c4e750d7caaa4f0492374" }
 backend = "npm:skills"
-specifiers = ["1.12.1"]
+specifiers = ["1.12.2"]
 
 [tools."npm:skills".provenance]
 repository = "github.com/vercel-labs/skills"
