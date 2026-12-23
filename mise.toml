@@ -8,7 +8,7 @@ erlang = "29.2.1"
 grype = "0.124.0"
 node = "26.15.1"
 "npm:@trailhq/trail-code" = "0.31.0"
-"npm:skills" = "1.12.1"
+"npm:skills" = "1.12.2"
 
 [env]
 PORT = "4000"
