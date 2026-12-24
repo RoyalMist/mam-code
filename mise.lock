@@ -165,10 +165,10 @@ checksum = "sha256:d2547f11d5f9b9d227c73ae32ce7c47ea9acfdf1fe77421268909c5e0c37d
 url = "https://nodejs.org/dist/v26.15.1/node-v26.15.1-win-x64.zip"
 
 [[tools."npm:@trailhq/trail-code"]]
-version = "0.31.0"
-aube = { path = ".mise/locks/npm-trailhq-trail-code/0.31.0", digest = "sha256:b3985ae2d11e1b28de751d84be32b054edd4ab5ded51b00bbf257507746d7e2f" }
+version = "0.32.0"
+aube = { path = ".mise/locks/npm-trailhq-trail-code/0.32.0", digest = "sha256:1975ad803c4cc58783a0d8f0b7de28008bbfda38c137eec9cb5e5129a00ee51f" }
 backend = "npm:@trailhq/trail-code"
-specifiers = ["0.31.0"]
+specifiers = ["0.32.0"]
 
 [[tools."npm:skills"]]
 version = "1.12.2"
