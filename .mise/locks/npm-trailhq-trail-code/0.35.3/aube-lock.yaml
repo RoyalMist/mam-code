@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@trailhq/trail-code':
-        specifier: 0.35.2
-        version: 0.35.2
+        specifier: 0.35.3
+        version: 0.35.3
 
 packages:
 
@@ -27,8 +27,8 @@ packages:
     resolution: {integrity: sha512-Q7uQeXR2XfuvErVZpkPQR71QDIuQ7jNCDgERD8JWLWyREcNj3MGHnt8DMstJPlCnwx5SwNcDsg7ZB/5GqcW+LQ==}
     engines: {node: '>=6.9.0'}
 
-  '@trailhq/trail-code@0.35.2':
-    resolution: {integrity: sha512-15gMNeA8MaYyXXgO27jQL+Rscgc4tuLLm+NenA2DFTnPdZ05MwG3md+UirWeG/UOujaKJGSgu4/YgeWU9dJP3A==}
+  '@trailhq/trail-code@0.35.3':
+    resolution: {integrity: sha512-CdItsgcMviGtlIpmzKWgypZS7mJcdlADU66xvSLIaLXbYlP9vTeo8j8x2RtWaWa24Xp7TWrUBb+CxK8ukbkB+A==}
     engines: {node: ^20.16.0 || >=22.3.0}
     hasBin: true
 
@@ -162,7 +162,7 @@ snapshots:
 
   '@babel/runtime@7.29.20': {}
 
-  '@trailhq/trail-code@0.35.2':
+  '@trailhq/trail-code@0.35.3':
     dependencies:
       '@anthropic-ai/sdk': 0.133.0
       commander: 15.1.0
